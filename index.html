@@ -28,8 +28,55 @@
 <section class="page" id="page-internet-pppoe-dynamic"><div class="intro"><div><h2>PPPoE Dinamik</h2><p>IP WAN diberikan otomatis oleh ISP.</p></div><div class="tag">PPPoE</div></div><div class="card form-card"><div class="field"><label>Username PPPoE</label><input placeholder="Username dari ISP"></div><div class="field"><label>Password PPPoE</label><input type="password" placeholder="Password dari ISP"></div><div class="field"><label>DNS</label><select><option>Otomatis dari ISP</option><option>Manual</option></select></div><p class="hint">Belum terhubung ke pengaturan asli router.</p><button class="btn" onclick="demoNotice()">Simpan Pengaturan</button></div></section>
 <section class="page" id="page-internet-wisp"><div class="intro"><div><h2>Mode WISP</h2><p>Router menerima internet melalui WiFi utama, lalu membagikannya ke jaringan lokal.</p></div><div class="tag">WIRELESS WAN</div></div><div class="card form-card"><div class="section"><h3>1. Koneksi WiFi sumber</h3><small>WiFi dari ISP / router utama</small></div><div class="field"><label>Nama WiFi sumber (SSID)</label><input id="wispSsid" placeholder="Masukkan nama WiFi utama"></div><div class="field"><label>Password WiFi sumber</label><input id="wispPassword" type="password" placeholder="Password WiFi utama"></div><div class="field"><label>Keamanan WiFi</label><select id="wispSecurity"><option value="auto">Otomatis</option><option value="wpa2">WPA/WPA2-PSK</option><option value="open">Tanpa password</option></select></div><button class="btn secondary" type="button" onclick="demoNotice()">⌕ Pindai Jaringan WiFi</button><div class="section"><h3>2. Pengaturan IP WAN</h3><small>Alamat dari jaringan sumber</small></div><div class="field"><label>Metode IP WAN</label><select id="wispIpMode"><option value="dhcp">DHCP Otomatis</option><option value="static">IP Statik</option></select></div><div id="wispStaticFields" hidden><div class="field"><label>IP Address</label><input placeholder="Contoh: 192.168.1.20"></div><div class="field"><label>Subnet Mask</label><input placeholder="255.255.255.0"></div><div class="field"><label>Gateway</label><input placeholder="Contoh: 192.168.1.1"></div><div class="field"><label>DNS</label><input placeholder="Contoh: 1.1.1.1"></div></div><div class="section"><h3>3. Jaringan lokal</h3><small>WiFi dan LAN yang dibagikan</small></div><div class="field"><label>IP Router / LAN</label><input value="192.168.0.1" placeholder="Contoh: 192.168.0.1"></div><div class="field"><label>Nama WiFi lokal (SSID)</label><input placeholder="Nama WiFi yang dibagikan"></div><div class="field"><label>Password WiFi lokal</label><input type="password" placeholder="Minimal 8 karakter"></div><p class="hint">WISP memisahkan jaringan WiFi sumber (WAN) dari jaringan lokal (LAN). Pemindaian dan penyimpanan belum aktif pada prototipe ini.</p><button class="btn" type="button" onclick="demoNotice()">Simpan Pengaturan WISP</button></div></section>
 <section class="page" id="page-internet-repeater"><div class="intro"><div><h2>Mode Repeater</h2><p>Memperluas jangkauan WiFi utama untuk area yang sulit terjangkau.</p></div><div class="tag">WIFI EXTENDER</div></div><div class="card form-card"><div class="section"><h3>1. Pilih jaringan utama</h3><small>Access point sumber</small></div><div class="field"><label>Nama WiFi utama (SSID)</label><input id="repSourceSsid" placeholder="Masukkan SSID WiFi utama"></div><div class="field"><label>Password WiFi utama</label><input id="repSourcePassword" type="password" placeholder="Password WiFi utama"></div><div class="field"><label>Keamanan jaringan utama</label><select><option>Otomatis</option><option>WPA/WPA2-PSK</option><option>Tanpa password</option></select></div><button class="btn secondary" type="button" onclick="demoNotice()">⌕ Pindai Jaringan WiFi</button><div class="section"><h3>2. Nama WiFi perluasan</h3><small>SSID yang dipancarkan ulang</small></div><div class="field"><label>Nama WiFi repeater</label><select id="repSsidMode"><option value="same">Gunakan nama WiFi utama</option><option value="custom">Gunakan nama berbeda</option></select></div><div class="field" id="repCustomSsidField" hidden><label>Nama WiFi baru</label><input id="repCustomSsid" placeholder="Contoh: JR_NET_EXT"></div><div class="field"><label>Password WiFi repeater</label><select id="repPasswordMode"><option value="same">Gunakan password WiFi utama</option><option value="custom">Buat password berbeda</option></select></div><div class="field" id="repCustomPasswordField" hidden><label>Password WiFi baru</label><input type="password" placeholder="Minimal 8 karakter"></div><div class="section"><h3>3. Alamat jaringan</h3><small>Pengelolaan IP repeater</small></div><div class="field"><label>IP manajemen repeater</label><input placeholder="Contoh: 192.168.0.2"></div><p class="hint">Repeater menjembatani WiFi utama dan WiFi perluasan. Kompatibilitas mode repeater pada firmware Tenda N301 harus diverifikasi terlebih dahulu. Pemindaian dan penyimpanan belum aktif.</p><button class="btn" type="button" onclick="demoNotice()">Simpan Pengaturan Repeater</button></div></section>
-<section class="page" id="page-lan"><div class="intro"><div><h2>LAN & DHCP</h2><p>Pengaturan jaringan lokal dan pembagian alamat IP.</p></div><div class="tag">LOCAL NETWORK</div></div><div class="card"><div class="info"><span>IP Router</span><b>Belum dibaca</b></div><div class="info"><span>Subnet Mask</span><b>—</b></div><div class="info"><span>DHCP Server</span><b>Belum dibaca</b></div></div></section>
-<section class="page" id="page-wireless"><div class="intro"><div><h2>Wireless</h2><p>Pengaturan nama WiFi, keamanan, dan WPS.</p></div><div class="tag">WLAN</div></div><div class="card"><div class="info"><span>SSID</span><b>Belum dibaca</b></div><div class="info"><span>Keamanan</span><b>—</b></div><div class="info"><span>WPS</span><b>—</b></div></div></section>
+<section class="page" id="page-lan">
+<div class="intro"><div><h2>LAN & DHCP</h2><p>Atur alamat router lokal dan pembagian IP otomatis untuk perangkat.</p></div><div class="tag">LOCAL NETWORK</div></div>
+<div class="cols">
+<div class="card form-card"><div class="section"><h3>1. Alamat LAN Router</h3><small>Alamat untuk membuka halaman router</small></div>
+<div class="field"><label>IP Address Router</label><input id="lanIp" value="192.168.0.1" inputmode="decimal" placeholder="192.168.0.1"></div>
+<div class="field"><label>Subnet Mask</label><select id="lanMask"><option value="255.255.255.0" selected>255.255.255.0 (/24)</option><option value="255.255.0.0">255.255.0.0 (/16)</option><option value="255.255.255.128">255.255.255.128 (/25)</option><option value="255.255.255.192">255.255.255.192 (/26)</option><option value="255.255.255.224">255.255.255.224 (/27)</option></select></div>
+<div class="section"><h3>2. DHCP Server</h3><small>Pembagian IP otomatis</small></div>
+<div class="field"><label>Status DHCP Server</label><select id="dhcpEnabled"><option value="on" selected>Aktif</option><option value="off">Nonaktif</option></select></div>
+<div id="dhcpFields">
+<div class="field"><label>IP awal pool DHCP</label><input id="dhcpStart" value="192.168.0.100" inputmode="decimal" placeholder="192.168.0.100"></div>
+<div class="field"><label>IP akhir pool DHCP</label><input id="dhcpEnd" value="192.168.0.200" inputmode="decimal" placeholder="192.168.0.200"></div>
+<div class="field"><label>Masa sewa DHCP</label><select id="dhcpLease"><option value="1h">1 jam</option><option value="12h">12 jam</option><option value="24h" selected>24 jam</option><option value="7d">7 hari</option></select></div>
+<div class="field"><label>DNS untuk klien</label><select id="dhcpDnsMode"><option value="router" selected>Gunakan DNS router</option><option value="manual">DNS manual</option></select></div>
+<div class="field" id="dhcpDnsField" hidden><label>DNS utama</label><input id="dhcpDns" value="1.1.1.1" inputmode="decimal" placeholder="1.1.1.1"></div>
+</div>
+<div class="info"><span>Ringkasan LAN</span><b id="lanSummary">192.168.0.1 • DHCP aktif</b></div>
+<button class="btn" type="button" id="lanPreviewSave">Simpan Rancangan LAN</button> <button class="btn secondary" type="button" id="lanPreviewReset">Reset</button>
+<p class="hint">Mengubah IP LAN dapat memutus sesi dan membuat halaman router harus dibuka melalui alamat baru. Periksa agar tidak bentrok dengan jaringan WAN atau perangkat lain.</p>
+</div>
+<div class="card"><h3>Petunjuk DHCP</h3><div class="info"><span>IP router</span><b>Alamat gateway klien</b></div><div class="info"><span>Pool DHCP</span><b>Rentang IP otomatis</b></div><div class="info"><span>Lease time</span><b>Lama IP dipinjam klien</b></div><div class="notice">Gunakan IP statik di luar pool DHCP untuk perangkat jaringan yang perlu alamat tetap. Jika DHCP dimatikan, perangkat klien harus diberi IP secara manual.</div></div>
+</div>
+</section>
+<section class="page" id="page-wireless">
+<div class="intro"><div><h2>Wireless</h2><p>Atur nama dan password WiFi 2,4 GHz. SSID kedua bersifat opsional.</p></div><div class="tag">WLAN • 2.4 GHz</div></div>
+<div class="cols">
+<div class="card form-card"><div class="section"><h3>1. WiFi Utama (SSID 1)</h3><small>Jaringan utama</small></div>
+<div class="field"><label>Status WiFi utama</label><select id="wifi1Enabled"><option value="on" selected>Aktif</option><option value="off">Nonaktif</option></select></div>
+<div class="field"><label>Nama WiFi / SSID 1</label><input id="wifi1Ssid" value="JR_NET" maxlength="32" placeholder="Nama WiFi utama"></div>
+<div class="field"><label>Keamanan</label><select id="wifi1Security"><option value="wpa2" selected>WPA2-PSK (disarankan)</option><option value="mixed">WPA/WPA2 mixed</option><option value="open">Terbuka (tanpa password)</option></select></div>
+<div class="field" id="wifi1PasswordField"><label>Password WiFi utama</label><input id="wifi1Password" type="password" minlength="8" maxlength="63" autocomplete="new-password" placeholder="Minimal 8 karakter"><small class="hint">Password tidak ditampilkan kembali setelah diketik pada pratinjau.</small></div>
+<div class="field"><label>Visibilitas SSID 1</label><select id="wifi1Broadcast"><option value="on" selected>Tampilkan nama WiFi</option><option value="off">Sembunyikan nama WiFi</option></select></div>
+<div class="section"><h3>2. WiFi Kedua (SSID 2)</h3><small>Aktifkan jika diperlukan</small></div>
+<div class="field"><label>SSID kedua</label><select id="wifi2Enabled"><option value="off" selected>Nonaktif</option><option value="on">Aktifkan SSID kedua</option></select></div>
+<div id="wifi2Fields" hidden>
+<div class="field"><label>Nama WiFi / SSID 2</label><input id="wifi2Ssid" value="JR_NET_TAMU" maxlength="32" placeholder="Contoh: JR_NET_TAMU"></div>
+<div class="field"><label>Keamanan</label><select id="wifi2Security"><option value="wpa2" selected>WPA2-PSK (disarankan)</option><option value="mixed">WPA/WPA2 mixed</option><option value="open">Terbuka (tanpa password)</option></select></div>
+<div class="field" id="wifi2PasswordField"><label>Password WiFi kedua</label><input id="wifi2Password" type="password" minlength="8" maxlength="63" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
+<div class="field"><label>Visibilitas SSID 2</label><select id="wifi2Broadcast"><option value="on" selected>Tampilkan nama WiFi</option><option value="off">Sembunyikan nama WiFi</option></select></div>
+</div>
+<div class="section"><h3>3. Pengaturan Radio & Keamanan</h3><small>Pengaturan bersama</small></div>
+<div class="field"><label>Channel WiFi 2,4 GHz</label><select id="wifiChannel"><option value="auto" selected>Otomatis</option><option value="1">Channel 1</option><option value="6">Channel 6</option><option value="11">Channel 11</option></select></div>
+<div class="field"><label>WPS</label><select id="wifiWps"><option value="off" selected>Nonaktif (disarankan)</option><option value="on">Aktif</option></select></div>
+<div class="info"><span>Ringkasan WiFi</span><b id="wifiSummary">SSID 1 aktif • SSID 2 nonaktif</b></div>
+<button class="btn" type="button" id="wifiPreviewSave">Simpan Rancangan Wireless</button> <button class="btn secondary" type="button" id="wifiPreviewReset">Reset</button>
+<p class="hint">SSID kedua hanya dapat digunakan jika hardware dan firmware Tenda N301 V2.0 mendukung multi-SSID/virtual AP. Jumlah SSID yang dapat dipancarkan bersamaan belum diverifikasi.</p>
+</div>
+<div class="card"><h3>Catatan keamanan WiFi</h3><div class="info"><span>Rekomendasi</span><b>WPA2-PSK</b></div><div class="info"><span>Password</span><b>Minimal 8 karakter</b></div><div class="info"><span>WPS</span><b>Nonaktif</b></div><div class="notice">SSID kedua dapat dipakai sebagai jaringan tamu hanya jika firmware mendukung isolasi klien. Tanpa fitur isolasi, perangkat pada SSID kedua belum tentu terpisah dari jaringan utama.</div></div>
+</div>
+</section>
 <section class="page" id="page-clients"><div class="intro"><div><h2>Perangkat Online</h2><p>Daftar perangkat yang terhubung ke router.</p></div><div class="tag">CLIENTS</div></div><div class="card"><p class="hint">Daftar perangkat akan tampil setelah integrasi data router.</p></div></section>
 <section class="page" id="page-qos">
 <div class="intro"><div><h2>QoS & Bandwidth</h2><p>Rancang pembagian bandwidth, batas perangkat, dan prioritas trafik.</p></div><div class="tag">TRAFFIC CONTROL • PREVIEW</div></div>
@@ -181,6 +228,55 @@ document.getElementById("adminTimezone").addEventListener("change",()=>{updateAd
 document.getElementById("autoRebootPreviewSave").addEventListener("click",()=>{updateAutoRebootSummary();if(document.getElementById("autoRebootEnabled").value==="on"&&!document.getElementById("autoRebootTime").value){alert("Pilih jam reboot terlebih dahulu.");return}alert("Jadwal berhasil diperiksa pada pratinjau. Jadwal belum dikirim atau disimpan ke router.")});
 document.getElementById("autoRebootPreviewReset").addEventListener("click",()=>{document.getElementById("autoRebootEnabled").value="off";document.getElementById("autoRebootFrequency").value="weekly";document.getElementById("autoRebootDay").value="0";document.getElementById("autoRebootTime").value="03:00";document.getElementById("adminTimezone").value="Asia/Jakarta";updateAdminTimezone();updateAutoRebootSummary()});
 updateAdminTimezone();updateAutoRebootSummary();
+
+
+// LAN/DHCP preview controls: validation and summaries only; no router requests.
+function validIPv4(value){const p=value.trim().split(".");return p.length===4&&p.every(x=>/^\\d{1,3}$/.test(x)&&Number(x)>=0&&Number(x)<=255)}
+function ipNum(value){return value.split(".").reduce((n,x)=>(n*256)+Number(x),0)}
+function updateLanPreview(){
+ const enabled=document.getElementById("dhcpEnabled").value==="on";
+ document.getElementById("dhcpFields").hidden=!enabled;
+ document.getElementById("dhcpDnsField").hidden=document.getElementById("dhcpDnsMode").value!=="manual";
+ document.getElementById("lanSummary").textContent=document.getElementById("lanIp").value+" • DHCP "+(enabled?"aktif":"nonaktif");
+}
+["dhcpEnabled","dhcpDnsMode","lanIp"].forEach(id=>document.getElementById(id).addEventListener("input",updateLanPreview));
+document.getElementById("lanPreviewSave").addEventListener("click",()=>{
+ const ip=document.getElementById("lanIp").value,mask=document.getElementById("lanMask").value;
+ if(!validIPv4(ip)){alert("IP router tidak valid.");return}
+ if(document.getElementById("dhcpEnabled").value==="on"){
+  const start=document.getElementById("dhcpStart").value,end=document.getElementById("dhcpEnd").value;
+  if(!validIPv4(start)||!validIPv4(end)||ipNum(start)>ipNum(end)){alert("Periksa alamat awal dan akhir pool DHCP.");return}
+  if(ipNum(ip)>=ipNum(start)&&ipNum(ip)<=ipNum(end)){alert("IP router tidak boleh berada di dalam rentang pool DHCP.");return}
+  if(document.getElementById("dhcpDnsMode").value==="manual"&&!validIPv4(document.getElementById("dhcpDns").value)){alert("DNS manual tidak valid.");return}
+ }
+ updateLanPreview();alert("Rancangan LAN/DHCP valid untuk pratinjau. Belum ada konfigurasi yang dikirim ke router.");
+});
+document.getElementById("lanPreviewReset").addEventListener("click",()=>{
+ document.getElementById("lanIp").value="192.168.0.1";document.getElementById("lanMask").value="255.255.255.0";document.getElementById("dhcpEnabled").value="on";document.getElementById("dhcpStart").value="192.168.0.100";document.getElementById("dhcpEnd").value="192.168.0.200";document.getElementById("dhcpLease").value="24h";document.getElementById("dhcpDnsMode").value="router";document.getElementById("dhcpDns").value="1.1.1.1";updateLanPreview();
+});
+function updateWirelessPreview(){
+ const two=document.getElementById("wifi2Enabled").value==="on";
+ document.getElementById("wifi2Fields").hidden=!two;
+ document.getElementById("wifi1PasswordField").hidden=document.getElementById("wifi1Security").value==="open";
+ document.getElementById("wifi2PasswordField").hidden=document.getElementById("wifi2Security").value==="open";
+ document.getElementById("wifiSummary").textContent=(document.getElementById("wifi1Enabled").value==="on"?"SSID 1 aktif":"SSID 1 nonaktif")+" • SSID 2 "+(two?"aktif":"nonaktif");
+}
+["wifi1Enabled","wifi1Security","wifi2Enabled","wifi2Security"].forEach(id=>document.getElementById(id).addEventListener("change",updateWirelessPreview));
+document.getElementById("wifiPreviewSave").addEventListener("click",()=>{
+ const active1=document.getElementById("wifi1Enabled").value==="on",active2=document.getElementById("wifi2Enabled").value==="on";
+ const name1=document.getElementById("wifi1Ssid").value.trim(),name2=document.getElementById("wifi2Ssid").value.trim();
+ if(active1&&!name1){alert("Nama SSID utama wajib diisi.");return}
+ if(active2&&(!name2||name1.toLowerCase()===name2.toLowerCase())){alert("Isi nama SSID kedua yang berbeda dari SSID utama.");return}
+ for(const n of [1,2]){
+  const active=n===1?active1:active2,security=document.getElementById("wifi"+n+"Security").value,password=document.getElementById("wifi"+n+"Password").value;
+  if(active&&security!=="open"&&(password.length<8||password.length>63)){alert("Password WiFi "+n+" harus 8–63 karakter.");return}
+ }
+ updateWirelessPreview();alert("Rancangan Wireless valid untuk pratinjau. Dukungan SSID kedua belum diverifikasi dan belum ada pengaturan dikirim ke router.");
+});
+document.getElementById("wifiPreviewReset").addEventListener("click",()=>{
+ document.getElementById("wifi1Enabled").value="on";document.getElementById("wifi1Ssid").value="JR_NET";document.getElementById("wifi1Security").value="wpa2";document.getElementById("wifi1Password").value="";document.getElementById("wifi1Broadcast").value="on";document.getElementById("wifi2Enabled").value="off";document.getElementById("wifi2Ssid").value="JR_NET_TAMU";document.getElementById("wifi2Security").value="wpa2";document.getElementById("wifi2Password").value="";document.getElementById("wifi2Broadcast").value="on";document.getElementById("wifiChannel").value="auto";document.getElementById("wifiWps").value="off";updateWirelessPreview();
+});
+updateLanPreview();updateWirelessPreview();
 
 function demoNotice(){alert("Mode pratinjau: pengaturan belum dikirim ke router. Fitur ini akan diaktifkan setelah integrasi API diverifikasi.")}
 showPage(location.hash.replace("#","")||"status");
