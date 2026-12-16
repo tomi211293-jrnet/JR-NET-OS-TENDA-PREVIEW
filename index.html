@@ -90,20 +90,48 @@
 </div>
 <div class="hint">Catatan perangkat: N301 V2.0 memiliki 1 port WAN dan 3 port LAN 10/100 Mbps. Wi-Fi berlabel hingga 300 Mbps adalah angka link nirkabel teoretis, bukan kapasitas internet WAN. Pada router gigabit, batas port akan mengikuti kemampuan gigabit perangkat tersebut.</div>
 <div class="section"><h3>2. Kebijakan QoS</h3><small>Aturan pembagian trafik</small></div>
+<div class="card" style="margin-bottom:14px">
+<div class="section"><h3>Mode Dynamic QoS</h3><small>Otomatis menyesuaikan kepadatan jaringan</small></div>
+<div class="grid" style="margin-bottom:8px">
+<div class="card"><div class="metric-label">KONDISI JARINGAN</div><div class="metric" id="qosTrafficState">Menunggu data router</div><div class="sub">Status nyata tampil setelah sensor trafik terintegrasi</div></div>
+<div class="card"><div class="metric-label">MODE SAAT LONGGAR</div><div class="metric">Full speed</div><div class="sub">Meminjam kapasitas yang sedang tidak dipakai</div></div>
+<div class="card"><div class="metric-label">MODE SAAT PADAT</div><div class="metric">Prioritas aktif</div><div class="sub">Pembagian berbobot saat terjadi perebutan kapasitas</div></div>
+</div>
+<div class="cols">
+<div>
+<div class="field"><label>Dynamic QoS</label><select id="qosDynamic"><option value="on" selected>Aktifkan otomatis</option><option value="off">Nonaktifkan otomatis</option></select></div>
+<div class="field"><label>Ambang mulai dianggap padat</label><select id="qosBusyThreshold"><option value="70">70% kapasitas</option><option value="75">75% kapasitas</option><option value="80" selected>80% kapasitas</option><option value="85">85% kapasitas</option><option value="90">90% kapasitas</option></select></div>
+<div class="field"><label>Ambang kembali longgar</label><select id="qosIdleThreshold"><option value="50">50% kapasitas</option><option value="55">55% kapasitas</option><option value="60" selected>60% kapasitas</option><option value="65">65% kapasitas</option><option value="70">70% kapasitas</option></select></div>
+</div>
+<div>
+<div class="field"><label>Konfirmasi kondisi padat</label><select id="qosBusyHold"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="15">15 detik</option><option value="30">30 detik</option></select></div>
+<div class="field"><label>Konfirmasi kembali longgar</label><select id="qosIdleHold"><option value="15">15 detik</option><option value="30" selected>30 detik</option><option value="45">45 detik</option><option value="60">60 detik</option></select></div>
+<div class="hint">Jeda konfirmasi mencegah mode QoS bolak-balik ketika trafik naik-turun sesaat (hysteresis).</div>
+</div>
+</div>
+<div class="notice">Saat longgar, semua pelanggan dapat memakai kapasitas yang tersedia sampai batas maksimum paket masing-masing. Saat padat, bobot prioritas mengatur pembagian relatif; kapasitas yang tidak dipakai kelompok lain tetap boleh dipinjam. Bobot bukan pembatas permanen atau jatah kaku.</div>
+</div>
 <div class="cols">
 <div class="card">
-<div class="field"><label>QoS</label><select id="qosEnabled"><option value="on">Aktif (rancangan)</option><option value="off">Nonaktif</option></select></div>
-<div class="field"><label>Metode prioritas</label><select id="qosMethod"><option value="weighted">Prioritas berbobot</option><option value="strict">Prioritas tinggi dahulu</option><option value="fair">Pembagian merata</option></select></div>
+<div class="field"><label>QoS</label><select id="qosEnabled"><option value="on" selected>Aktif (rancangan)</option><option value="off">Nonaktif</option></select></div>
+<div class="field"><label>Metode prioritas</label><select id="qosMethod"><option value="weighted" selected>Prioritas berbobot (disarankan)</option><option value="strict">Prioritas tinggi dahulu</option><option value="fair">Pembagian merata</option></select></div>
 <div class="field"><label>Prioritas trafik utama</label><select id="qosTraffic"><option>Video conference / VoIP</option><option>Game online</option><option>Browsing dan DNS</option><option>Streaming video</option><option>Download</option></select></div>
 <div class="field"><label>Mode pembagian</label><select id="qosShare"><option value="per-device">Batas per perangkat</option><option value="equal">Bagi rata semua perangkat</option><option value="manual">Atur manual per perangkat</option></select></div>
 </div>
 <div class="card">
-<h3>Bobot prioritas trafik</h3>
-<div class="field"><label>Prioritas tinggi (%)</label><input id="qosHigh" type="number" min="0" max="100" value="50"></div>
-<div class="field"><label>Prioritas normal (%)</label><input id="qosNormal" type="number" min="0" max="100" value="35"></div>
-<div class="field"><label>Prioritas rendah (%)</label><input id="qosLow" type="number" min="0" max="100" value="15"></div>
+<h3>Bobot prioritas trafik saat padat</h3>
+<div class="field"><label>Prioritas tinggi (%)</label><input id="qosHigh" type="number" min="0" max="100" value="60"></div>
+<div class="field"><label>Prioritas normal (%)</label><input id="qosNormal" type="number" min="0" max="100" value="30"></div>
+<div class="field"><label>Prioritas rendah (%)</label><input id="qosLow" type="number" min="0" max="100" value="10"></div>
 <p class="hint" id="qosWeightNote">Total bobot: 100%</p>
 </div></div>
+<div class="card" style="margin-top:14px">
+<div class="section"><h3>Prioritas pelanggan berdasarkan paket</h3><small>Terpisah dari prioritas jenis trafik</small></div>
+<div class="field"><label>Paket tertinggi (contoh Rp200.000 • 30–40 Mbps)</label><select id="qosPremiumPriority"><option value="high" selected>Prioritas tinggi</option><option value="normal">Prioritas normal</option></select></div>
+<div class="field"><label>Paket menengah (contoh Rp150.000 • 20–30 Mbps)</label><select id="qosStandardPriority"><option value="normal" selected>Prioritas normal</option><option value="high">Prioritas tinggi</option><option value="low">Prioritas rendah</option></select></div>
+<div class="field"><label>Paket dasar (contoh Rp100.000 • 15–20 Mbps)</label><select id="qosBasicPriority"><option value="low" selected>Prioritas rendah</option><option value="normal">Prioritas normal</option><option value="high">Prioritas tinggi</option></select></div>
+<p class="hint">Kecepatan maksimum setiap paket tetap berlaku. Prioritas paket hanya memengaruhi pelayanan relatif saat jaringan padat; bukan menaikkan batas Mbps paket.</p>
+</div>
 <div class="section"><h3>3. Batas Bandwidth Perangkat</h3><small>Contoh konfigurasi perangkat • bukan data router</small></div>
 <div class="card">
 <div class="table-wrap"><table><thead><tr><th>Perangkat</th><th>IP / MAC</th><th>Prioritas</th><th>Download maks. (Mbps)</th><th>Upload maks. (Mbps)</th></tr></thead><tbody>
@@ -198,7 +226,7 @@ document.getElementById("wispIpMode").addEventListener("change",e=>{document.get
 document.getElementById("repSsidMode").addEventListener("change",e=>{document.getElementById("repCustomSsidField").hidden=e.target.value!=="custom"});
 document.getElementById("repPasswordMode").addEventListener("change",e=>{document.getElementById("repCustomPasswordField").hidden=e.target.value!=="custom"});
 
-// QoS preview interactions: local UI only; never sends settings to the router.
+// Dynamic QoS preview: hysteresis + package and traffic priority; UI only, no router writes.
 function updateQosSummary(){
  document.getElementById("qosSummaryDown").textContent="Menunggu deteksi otomatis";
  document.getElementById("qosSummaryUp").textContent="Menunggu deteksi otomatis";
@@ -206,10 +234,26 @@ function updateQosSummary(){
  document.getElementById("qosSummaryMethod").textContent=document.getElementById("qosMethod").selectedOptions[0].text;
  const total=["qosHigh","qosNormal","qosLow"].reduce((n,id)=>n+Number(document.getElementById(id).value||0),0);
  document.getElementById("qosWeightNote").textContent="Total bobot: "+total+"%"+(total===100?" • valid":" • sebaiknya 100%");
+ const dynamic=document.getElementById("qosDynamic").value==="on";
+ document.getElementById("qosTrafficState").textContent=dynamic?"Menunggu data router":"Otomatis nonaktif";
 }
-["qosEnabled","qosMethod","qosHigh","qosNormal","qosLow"].forEach(id=>document.getElementById(id).addEventListener("input",updateQosSummary));
-document.getElementById("qosPreviewSave").addEventListener("click",()=>{updateQosSummary();const total=Number(document.getElementById("qosHigh").value)+Number(document.getElementById("qosNormal").value)+Number(document.getElementById("qosLow").value);if(total!==100){alert("Pastikan total bobot prioritas 100%.");return}alert("Rancangan QoS valid untuk pratinjau. Deteksi bandwidth otomatis belum aktif sampai adapter router dan pengukuran ISP diintegrasikan.")});
-document.getElementById("qosPreviewReset").addEventListener("click",()=>{document.getElementById("qosEnabled").value="on";document.getElementById("qosMethod").value="weighted";document.getElementById("qosHigh").value=50;document.getElementById("qosNormal").value=35;document.getElementById("qosLow").value=15;updateQosSummary()});
+["qosEnabled","qosMethod","qosHigh","qosNormal","qosLow","qosDynamic"].forEach(id=>document.getElementById(id).addEventListener("input",updateQosSummary));
+document.getElementById("qosPreviewSave").addEventListener("click",()=>{
+ updateQosSummary();
+ const high=Number(document.getElementById("qosHigh").value),normal=Number(document.getElementById("qosNormal").value),low=Number(document.getElementById("qosLow").value),total=high+normal+low;
+ const busy=Number(document.getElementById("qosBusyThreshold").value),idle=Number(document.getElementById("qosIdleThreshold").value);
+ if([high,normal,low].some(v=>v<0||v>100)||total!==100){alert("Pastikan setiap bobot 0–100% dan total tepat 100%.");return}
+ if(idle>=busy){alert("Ambang kembali longgar harus lebih rendah daripada ambang mulai padat.");return}
+ alert("Rancangan Dynamic QoS valid untuk pratinjau. Mode longgar = full speed sesuai batas paket; mode padat = prioritas berbobot dan kapasitas menganggur tetap dipinjamkan. Deteksi dan penerapan nyata menunggu integrasi adapter router.");
+});
+document.getElementById("qosPreviewReset").addEventListener("click",()=>{
+ document.getElementById("qosEnabled").value="on";document.getElementById("qosMethod").value="weighted";
+ document.getElementById("qosHigh").value=60;document.getElementById("qosNormal").value=30;document.getElementById("qosLow").value=10;
+ document.getElementById("qosDynamic").value="on";document.getElementById("qosBusyThreshold").value="80";document.getElementById("qosIdleThreshold").value="60";
+ document.getElementById("qosBusyHold").value="10";document.getElementById("qosIdleHold").value="30";
+ document.getElementById("qosPremiumPriority").value="high";document.getElementById("qosStandardPriority").value="normal";document.getElementById("qosBasicPriority").value="low";
+ updateQosSummary();
+});
 document.querySelectorAll("[data-admin-jump]").forEach(el=>{const go=()=>document.getElementById(el.dataset.adminJump).scrollIntoView({behavior:"smooth",block:"start"});el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 updateQosSummary();
 
