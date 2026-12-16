@@ -39,7 +39,6 @@
 <div id="dhcpFields">
 <div class="field"><label>IP awal pool DHCP</label><input id="dhcpStart" value="192.168.0.100" inputmode="decimal" placeholder="192.168.0.100"></div>
 <div class="field"><label>IP akhir pool DHCP</label><input id="dhcpEnd" value="192.168.0.200" inputmode="decimal" placeholder="192.168.0.200"></div>
-<div class="field"><label>Masa sewa DHCP</label><select id="dhcpLease"><option value="1h">1 jam</option><option value="12h">12 jam</option><option value="24h" selected>24 jam</option><option value="7d">7 hari</option></select></div>
 <div class="field"><label>DNS untuk klien</label><select id="dhcpDnsMode"><option value="router" selected>Gunakan DNS router</option><option value="manual">DNS manual</option></select></div>
 <div class="field" id="dhcpDnsField" hidden><label>DNS utama</label><input id="dhcpDns" value="1.1.1.1" inputmode="decimal" placeholder="1.1.1.1"></div>
 </div>
@@ -252,7 +251,7 @@ document.getElementById("lanPreviewSave").addEventListener("click",()=>{
  updateLanPreview();alert("Rancangan LAN/DHCP valid untuk pratinjau. Belum ada konfigurasi yang dikirim ke router.");
 });
 document.getElementById("lanPreviewReset").addEventListener("click",()=>{
- document.getElementById("lanIp").value="192.168.0.1";document.getElementById("lanMask").value="255.255.255.0";document.getElementById("dhcpEnabled").value="on";document.getElementById("dhcpStart").value="192.168.0.100";document.getElementById("dhcpEnd").value="192.168.0.200";document.getElementById("dhcpLease").value="24h";document.getElementById("dhcpDnsMode").value="router";document.getElementById("dhcpDns").value="1.1.1.1";updateLanPreview();
+ document.getElementById("lanIp").value="192.168.0.1";document.getElementById("lanMask").value="255.255.255.0";document.getElementById("dhcpEnabled").value="on";document.getElementById("dhcpStart").value="192.168.0.100";document.getElementById("dhcpEnd").value="192.168.0.200";document.getElementById("dhcpDnsMode").value="router";document.getElementById("dhcpDns").value="1.1.1.1";updateLanPreview();
 });
 function updateWirelessPreview(){
  const two=document.getElementById("wifi2Enabled").value==="on";
