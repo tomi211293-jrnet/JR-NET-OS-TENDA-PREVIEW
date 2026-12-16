@@ -103,8 +103,32 @@
 <div class="section" id="adminSecurity"><h3>Keamanan, Sesi & Waktu Sistem</h3><small>Informasi dan kebijakan yang perlu diverifikasi</small></div><div class="grid" style="margin-top:14px" id="adminSessions">
 <div class="card"><div class="metric-label">KEAMANAN LOGIN</div><div class="metric">Belum terhubung</div><div class="sub">Batas percobaan dan timeout sesi menunggu verifikasi</div></div>
 <div class="card"><div class="metric-label">SESI ADMIN</div><div class="metric">Belum tersedia</div><div class="sub">Daftar sesi hanya jika firmware menyediakannya</div></div>
-<div class="card"><div class="metric-label">WAKTU ROUTER</div><div class="metric">—</div><div class="sub">Zona waktu dan NTP belum dibaca</div></div>
+<div class="card" id="adminTime"><div class="metric-label">WAKTU ROUTER</div><div class="metric">Pilih zona waktu</div><div class="sub">WIB / WITA / WIT dan sinkronisasi waktu</div></div>
 <div class="card"><div class="metric-label">PEMELIHARAAN</div><div class="metric">Terkunci</div><div class="sub">Backup, restore, restart, dan reset belum aktif</div></div>
+</div>
+<div class="section" id="adminClockSettings"><h3>Pengaturan Jam & Zona Waktu</h3><small>Sesuaikan dengan lokasi router</small></div>
+<div class="card form-card">
+<div class="field"><label>Zona waktu</label><select id="adminTimezone">
+<option value="Asia/Jakarta" selected>WIB — Jakarta, Jawa, Sumatra, Kalimantan Barat & Tengah (UTC+7)</option>
+<option value="Asia/Makassar">WITA — Bali, Nusa Tenggara, Sulawesi, Kalimantan Selatan/Timur/Utara (UTC+8)</option>
+<option value="Asia/Jayapura">WIT — Maluku & Papua (UTC+9)</option>
+<option value="UTC">UTC — Universal Time (UTC+0)</option>
+</select></div>
+<div class="field"><label>Server sinkronisasi waktu (NTP)</label><input id="adminNtpServer" value="pool.ntp.org" placeholder="Contoh: pool.ntp.org"></div>
+<div class="info"><span>Zona waktu terpilih</span><b id="adminTimezoneSummary">WIB — Asia/Jakarta (UTC+7)</b></div>
+<p class="hint">Zona waktu menentukan jam lokal untuk log dan jadwal. Pemilihan ini baru simulasi; dukungan pengaturan timezone/NTP di firmware .58 perlu diuji.</p>
+</div>
+<div class="section" id="adminAutoReboot"><h3>Reboot Otomatis Terjadwal</h3><small>Jadwalkan restart rutin router</small></div>
+<div class="card form-card">
+<div class="field"><label>Jadwal reboot otomatis</label><select id="autoRebootEnabled"><option value="off" selected>Nonaktif</option><option value="on">Aktifkan jadwal (rancangan)</option></select></div>
+<div class="field"><label>Frekuensi</label><select id="autoRebootFrequency"><option value="daily">Setiap hari</option><option value="weekly" selected>Setiap minggu</option></select></div>
+<div class="field"><label>Hari reboot (untuk jadwal mingguan)</label><select id="autoRebootDay"><option value="1">Senin</option><option value="2">Selasa</option><option value="3">Rabu</option><option value="4">Kamis</option><option value="5">Jumat</option><option value="6">Sabtu</option><option value="0" selected>Minggu</option></select></div>
+<div class="field"><label>Jam reboot (mengikuti zona waktu di atas)</label><input id="autoRebootTime" type="time" value="03:00"></div>
+<div class="field"><label>Catatan sebelum reboot</label><input id="autoRebootNote" value="Jadwalkan pada jam trafik rendah" maxlength="100"></div>
+<div class="info"><span>Ringkasan jadwal</span><b id="autoRebootSummary">Nonaktif</b></div>
+<button class="btn" type="button" id="autoRebootPreviewSave">Simpan Jadwal Pratinjau</button>
+<button class="btn secondary" type="button" id="autoRebootPreviewReset">Reset Jadwal</button>
+<p class="hint">Reboot akan memutus internet dan koneksi perangkat sementara. Pastikan tidak ada proses penting atau pembaruan firmware yang berjalan. Jadwal ini belum tersimpan di router dan tidak akan melakukan reboot sungguhan.</p>
 </div>
 <div class="section" id="adminBackup"><h3>Backup & Pemulihan</h3><small>Operasi berisiko tinggi</small></div><div class="section" id="adminMaintenance"><h3>Pemeliharaan Sistem</h3><small>Operasi berisiko tinggi</small></div>
 <div class="mode-grid">
@@ -141,6 +165,22 @@ document.getElementById("qosPreviewSave").addEventListener("click",()=>{updateQo
 document.getElementById("qosPreviewReset").addEventListener("click",()=>{document.getElementById("qosWanDown").value=50;document.getElementById("qosWanUp").value=10;document.getElementById("qosLimitDown").value=48;document.getElementById("qosLimitUp").value=9;document.getElementById("qosEnabled").value="on";document.getElementById("qosMethod").value="weighted";document.getElementById("qosHigh").value=50;document.getElementById("qosNormal").value=35;document.getElementById("qosLow").value=15;updateQosSummary()});
 document.querySelectorAll("[data-admin-jump]").forEach(el=>{const go=()=>document.getElementById(el.dataset.adminJump).scrollIntoView({behavior:"smooth",block:"start"});el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 updateQosSummary();
+
+
+function updateAdminTimezone(){
+ const el=document.getElementById("adminTimezone"), labels={"Asia/Jakarta":"WIB — Asia/Jakarta (UTC+7)","Asia/Makassar":"WITA — Asia/Makassar (UTC+8)","Asia/Jayapura":"WIT — Asia/Jayapura (UTC+9)","UTC":"UTC — Universal Time (UTC+0)"};
+ document.getElementById("adminTimezoneSummary").textContent=labels[el.value];
+}
+function updateAutoRebootSummary(){
+ const enabled=document.getElementById("autoRebootEnabled").value==="on",freq=document.getElementById("autoRebootFrequency").value,day=document.getElementById("autoRebootDay"),time=document.getElementById("autoRebootTime").value||"--:--",zone=document.getElementById("adminTimezone").selectedOptions[0].text.split(" — ")[0];
+ document.getElementById("autoRebootDay").disabled=freq!=="weekly";
+ document.getElementById("autoRebootSummary").textContent=!enabled?"Nonaktif":(freq==="daily"?"Setiap hari":day.selectedOptions[0].text)+" pukul "+time+" "+zone;
+}
+document.getElementById("adminTimezone").addEventListener("change",()=>{updateAdminTimezone();updateAutoRebootSummary()});
+["autoRebootEnabled","autoRebootFrequency","autoRebootDay","autoRebootTime"].forEach(id=>document.getElementById(id).addEventListener("change",updateAutoRebootSummary));
+document.getElementById("autoRebootPreviewSave").addEventListener("click",()=>{updateAutoRebootSummary();if(document.getElementById("autoRebootEnabled").value==="on"&&!document.getElementById("autoRebootTime").value){alert("Pilih jam reboot terlebih dahulu.");return}alert("Jadwal berhasil diperiksa pada pratinjau. Jadwal belum dikirim atau disimpan ke router.")});
+document.getElementById("autoRebootPreviewReset").addEventListener("click",()=>{document.getElementById("autoRebootEnabled").value="off";document.getElementById("autoRebootFrequency").value="weekly";document.getElementById("autoRebootDay").value="0";document.getElementById("autoRebootTime").value="03:00";document.getElementById("adminTimezone").value="Asia/Jakarta";updateAdminTimezone();updateAutoRebootSummary()});
+updateAdminTimezone();updateAutoRebootSummary();
 
 function demoNotice(){alert("Mode pratinjau: pengaturan belum dikirim ke router. Fitur ini akan diaktifkan setelah integrasi API diverifikasi.")}
 showPage(location.hash.replace("#","")||"status");
