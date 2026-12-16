@@ -15,11 +15,6 @@
 <div class="nav-label">MENU UTAMA</div><nav class="nav">
 <a href="#status" data-page="status" class="active"><span>▦</span>Status</a>
 <a href="#internet" data-page="internet" id="internetNav"><span>⌁</span>Internet <span style="margin-left:auto">⌄</span></a>
-<div class="subnav open" id="internetSub">
-<a href="#internet-router" data-page="internet-router">Router</a>
-<a href="#internet-wisp" data-page="internet-wisp">WISP</a>
-<a href="#internet-repeater" data-page="internet-repeater">Repeater</a>
-</div>
 <a href="#lan" data-page="lan"><span>▤</span>LAN & DHCP</a><a href="#wireless" data-page="wireless"><span>◉</span>Wireless</a><a href="#clients" data-page="clients"><span>⌘</span>Perangkat Online</a><a href="#qos" data-page="qos"><span>⇅</span>QoS & Bandwidth</a><a href="#system" data-page="system"><span>⚙</span>Administrasi</a>
 </nav></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">NETWORK CONTROL CENTER</div><h1 id="pageTitle">Status</h1><div class="router">Manajemen router • JR_NET OS</div></div><div class="pill">● MODE PRATINJAU</div></header>
@@ -42,8 +37,8 @@
 </main></div>
 <script>
 const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-pppoe-static":"Internet / PPPoE Statik","internet-pppoe-dynamic":"Internet / PPPoE Dinamik","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi"};
-function showPage(id){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id];document.getElementById("internetSub").classList.toggle("open",id.startsWith("internet"));if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
-document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=a.dataset.page;if(id==="internet"&&document.getElementById("internetSub").classList.contains("open")&&location.hash==="#internet"){document.getElementById("internetSub").classList.remove("open");return}showPage(id)}));
+function showPage(id){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id];if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
+document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=a.dataset.page;showPage(id)}));
 function updateRouterFields(){const v=document.getElementById("routerType").value;document.getElementById("staticFields").style.display=v==="static"?"block":"none";document.getElementById("pppoeFields").style.display=v.startsWith("pppoe")?"block":"none";document.getElementById("pppoeIpField").style.display=v==="pppoe-static"?"block":"none"}document.getElementById("routerType").addEventListener("change",updateRouterFields);updateRouterFields();
 function demoNotice(){alert("Mode pratinjau: pengaturan belum dikirim ke router. Fitur ini akan diaktifkan setelah integrasi API diverifikasi.")}
 showPage(location.hash.replace("#","")||"status");
