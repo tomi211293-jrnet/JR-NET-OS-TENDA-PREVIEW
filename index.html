@@ -32,7 +32,53 @@
 <section class="page" id="page-wireless"><div class="intro"><div><h2>Wireless</h2><p>Pengaturan nama WiFi, keamanan, dan WPS.</p></div><div class="tag">WLAN</div></div><div class="card"><div class="info"><span>SSID</span><b>Belum dibaca</b></div><div class="info"><span>Keamanan</span><b>—</b></div><div class="info"><span>WPS</span><b>—</b></div></div></section>
 <section class="page" id="page-clients"><div class="intro"><div><h2>Perangkat Online</h2><p>Daftar perangkat yang terhubung ke router.</p></div><div class="tag">CLIENTS</div></div><div class="card"><p class="hint">Daftar perangkat akan tampil setelah integrasi data router.</p></div></section>
 <section class="page" id="page-qos"><div class="intro"><div><h2>QoS & Bandwidth</h2><p>Pengaturan prioritas dan pembatasan kecepatan.</p></div><div class="tag">TRAFFIC CONTROL</div></div><div class="card"><p class="hint">Fitur menunggu pemeriksaan kemampuan firmware asli.</p></div></section>
-<section class="page" id="page-system"><div class="intro"><div><h2>Administrasi Sistem</h2><p>Pengaturan perangkat, backup, dan pemeliharaan.</p></div><div class="tag">SYSTEM</div></div><div class="card"><div class="info"><span>Model</span><b>Tenda N301 V2.0</b></div><div class="info"><span>Firmware terpasang</span><b>V12.01.01.58 (dari informasi pengguna)</b></div><div class="info"><span>Backup konfigurasi</span><b>Sudah dilakukan pengguna</b></div></div></section>
+<section class="page" id="page-system">
+<div class="intro"><div><h2>Administrasi & Keamanan</h2><p>Kelola akun, keamanan akses, sesi, sistem, dan pemeliharaan router.</p></div><div class="tag">ADMIN CENTER</div></div>
+<div class="mode-grid" style="margin-bottom:14px">
+<div class="mode selected"><strong>👤 Akun & Login</strong><small>Pengelolaan akun JR_NET OS dan login router</small></div>
+<div class="mode"><strong>🛡️ Keamanan</strong><small>Kebijakan login dan perlindungan akses</small></div>
+<div class="mode"><strong>🔐 Sesi Aktif</strong><small>Status sesi administrator</small></div>
+<div class="mode"><strong>🕒 Waktu & Sistem</strong><small>Waktu, firmware, dan uptime</small></div>
+<div class="mode"><strong>💾 Backup & Pemulihan</strong><small>Cadangan konfigurasi dan pemulihan</small></div>
+<div class="mode"><strong>⚙️ Pemeliharaan</strong><small>Restart, reset, dan diagnostik</small></div>
+</div>
+<div class="section"><h3>Akun Administrator JR_NET OS</h3><small>Rancangan akun antarmuka</small></div>
+<div class="card form-card">
+<div class="info"><span>Status akun lokal</span><b>Belum diaktifkan</b></div>
+<div class="field"><label>Username saat ini</label><input disabled value="Belum tersedia — perlu backend autentikasi"></div>
+<div class="field"><label>Username baru</label><input disabled placeholder="Akan tersedia setelah backend aman dibuat"></div>
+<div class="field"><label>Password saat ini</label><input disabled type="password" placeholder="Tidak menerima kredensial pada pratinjau"></div>
+<div class="field"><label>Password baru</label><input disabled type="password" placeholder="Tidak menerima kredensial pada pratinjau"></div>
+<div class="field"><label>Konfirmasi password baru</label><input disabled type="password" placeholder="Tidak menerima kredensial pada pratinjau"></div>
+<button class="btn" type="button" disabled>Ubah Akun JR_NET OS</button>
+<p class="hint">Akun JR_NET OS harus menggunakan backend autentikasi yang aman. GitHub Pages ini hanya pratinjau dan tidak menyimpan atau memeriksa password.</p>
+</div>
+<div class="section"><h3>Login Administrator Bawaan Tenda</h3><small>Autentikasi router</small></div>
+<div class="card form-card">
+<div class="info"><span>Model</span><b>Tenda N301 V2.0</b></div>
+<div class="info"><span>Firmware target</span><b>V12.01.01.58 • belum diverifikasi langsung</b></div>
+<div class="info"><span>Metode login pada firmware .56 yang dianalisis</span><b>Password saja</b></div>
+<div class="field"><label>Username router</label><input disabled value="Tidak ditemukan pada login native .56"></div>
+<div class="field"><label>Password router saat ini</label><input disabled type="password" placeholder="Fitur ganti password belum diverifikasi"></div>
+<div class="field"><label>Password router baru</label><input disabled type="password" placeholder="Menunggu verifikasi firmware .58"></div>
+<button class="btn secondary" type="button" disabled>Ganti Password Router</button>
+<p class="hint">Username/password router tidak diubah dari halaman pratinjau. Dukungan penggantian password harus diverifikasi pada firmware .58 sebelum tombol diaktifkan.</p>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="metric-label">KEAMANAN LOGIN</div><div class="metric">Belum terhubung</div><div class="sub">Batas percobaan dan timeout sesi menunggu verifikasi</div></div>
+<div class="card"><div class="metric-label">SESI ADMIN</div><div class="metric">Belum tersedia</div><div class="sub">Daftar sesi hanya jika firmware menyediakannya</div></div>
+<div class="card"><div class="metric-label">WAKTU ROUTER</div><div class="metric">—</div><div class="sub">Zona waktu dan NTP belum dibaca</div></div>
+<div class="card"><div class="metric-label">PEMELIHARAAN</div><div class="metric">Terkunci</div><div class="sub">Backup, restore, restart, dan reset belum aktif</div></div>
+</div>
+<div class="section"><h3>Backup & Pemeliharaan</h3><small>Operasi berisiko tinggi</small></div>
+<div class="mode-grid">
+<div class="card"><strong>💾 Backup konfigurasi</strong><p class="hint">Status backup dan unduhan aman akan tersedia setelah mekanisme asli diverifikasi.</p><button class="btn secondary" disabled>Backup Sekarang</button></div>
+<div class="card"><strong>↻ Restart Router</strong><p class="hint">Aksi restart dapat memutus koneksi dan tetap dinonaktifkan pada pratinjau.</p><button class="btn secondary" disabled>Restart Router</button></div>
+<div class="card"><strong>♻️ Reset Pabrik</strong><p class="hint">Reset dapat menghapus konfigurasi ISP. Memerlukan prosedur recovery yang terbukti.</p><button class="btn secondary" disabled>Reset Pabrik</button></div>
+<div class="card"><strong>📋 Informasi Sistem</strong><p class="hint">Model dan versi firmware akan diambil dari perangkat setelah integrasi read-only.</p><button class="btn secondary" disabled>Baca Informasi Sistem</button></div>
+</div>
+<div class="notice">MODE PRATINJAU: seluruh kolom dan tombol Administrasi di atas sengaja dinonaktifkan. Jangan masukkan password router di halaman ini. Fitur akan diaktifkan hanya setelah autentikasi, API firmware .58, dan prosedur pemulihan terverifikasi.</div>
+</section>
 <div class="notice">PENTING: Ini masih prototipe antarmuka. Tombol simpan hanya menampilkan pemberitahuan demo; belum membaca atau mengubah konfigurasi router. Integrasi dilakukan setelah API dan autentikasi firmware diverifikasi.</div><footer class="foot">JR_NET OS • Experimental build • Tenda N301 V2.0</footer>
 </main></div>
 <script>
