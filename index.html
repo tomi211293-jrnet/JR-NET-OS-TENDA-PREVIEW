@@ -80,13 +80,15 @@
 <section class="page" id="page-qos">
 <div class="intro"><div><h2>QoS & Bandwidth</h2><p>Rancang pembagian bandwidth, batas perangkat, dan prioritas trafik.</p></div><div class="tag">TRAFFIC CONTROL • PREVIEW</div></div>
 <div class="notice">Pengaturan di halaman ini dapat dicoba sebagai simulasi antarmuka. Nilainya belum dikirim ke Tenda N301. Kemampuan QoS dan limit per klien pada firmware .58 wajib diverifikasi sebelum diterapkan.</div>
-<div class="section"><h3>1. Bandwidth Internet</h3><small>Isi sesuai kapasitas paket ISP</small></div>
+<div class="section"><h3>1. Deteksi Bandwidth Otomatis</h3><small>Kapasitas ditentukan dari link WAN dan hasil pengukuran ISP</small></div>
+<div class="notice">Mode otomatis: JR_NET OS akan membaca kecepatan link WAN yang dinegosiasikan dan mengukur throughput internet. Kapasitas QoS efektif mengikuti nilai yang lebih rendah. Tidak perlu mengisi bandwidth secara manual.</div>
 <div class="grid">
-<div class="card"><div class="metric-label">DOWNLOAD INTERNET</div><div class="field"><label>Total download (Mbps)</label><input id="qosWanDown" type="number" min="1" max="1000" value="50"></div><div class="sub">Kapasitas download dari ISP</div></div>
-<div class="card"><div class="metric-label">UPLOAD INTERNET</div><div class="field"><label>Total upload (Mbps)</label><input id="qosWanUp" type="number" min="1" max="1000" value="10"></div><div class="sub">Kapasitas upload dari ISP</div></div>
-<div class="card"><div class="metric-label">BATAS DOWNLOAD</div><div class="field"><label>Limit total download (Mbps)</label><input id="qosLimitDown" type="number" min="0" max="1000" value="48"></div><div class="sub">0 = tanpa limit manual</div></div>
-<div class="card"><div class="metric-label">BATAS UPLOAD</div><div class="field"><label>Limit total upload (Mbps)</label><input id="qosLimitUp" type="number" min="0" max="1000" value="9"></div><div class="sub">Sisakan ruang untuk overhead</div></div>
+<div class="card"><div class="metric-label">KEMAMPUAN PORT WAN</div><div class="metric">100 Mbps</div><div class="sub">Batas fisik Tenda N301 V2.0 • port WAN 10/100 Mbps</div></div>
+<div class="card"><div class="metric-label">LINK WAN TERDETEKSI</div><div class="metric" id="qosWanLink">Belum terdeteksi</div><div class="sub">Akan dibaca dari status link router</div></div>
+<div class="card"><div class="metric-label">KECEPATAN ISP</div><div class="metric" id="qosIspSpeed">Belum diukur</div><div class="sub">Diperoleh melalui pengukuran throughput atau profil ISP</div></div>
+<div class="card"><div class="metric-label">KAPASITAS QOS EFEKTIF</div><div class="metric" id="qosEffectiveCapacity">Menunggu deteksi</div><div class="sub">Mengikuti nilai terendah antara link WAN dan kapasitas ISP</div></div>
 </div>
+<div class="hint">Catatan perangkat: N301 V2.0 memiliki 1 port WAN dan 3 port LAN 10/100 Mbps. Wi-Fi berlabel hingga 300 Mbps adalah angka link nirkabel teoretis, bukan kapasitas internet WAN. Pada router gigabit, batas port akan mengikuti kemampuan gigabit perangkat tersebut.</div>
 <div class="section"><h3>2. Kebijakan QoS</h3><small>Aturan pembagian trafik</small></div>
 <div class="cols">
 <div class="card">
@@ -198,17 +200,16 @@ document.getElementById("repPasswordMode").addEventListener("change",e=>{documen
 
 // QoS preview interactions: local UI only; never sends settings to the router.
 function updateQosSummary(){
- const down=Number(document.getElementById("qosWanDown").value||0),up=Number(document.getElementById("qosWanUp").value||0);
- document.getElementById("qosSummaryDown").textContent=down+" Mbps";
- document.getElementById("qosSummaryUp").textContent=up+" Mbps";
+ document.getElementById("qosSummaryDown").textContent="Menunggu deteksi otomatis";
+ document.getElementById("qosSummaryUp").textContent="Menunggu deteksi otomatis";
  document.getElementById("qosSummaryState").textContent=document.getElementById("qosEnabled").value==="on"?"Aktif (rancangan)":"Nonaktif";
  document.getElementById("qosSummaryMethod").textContent=document.getElementById("qosMethod").selectedOptions[0].text;
  const total=["qosHigh","qosNormal","qosLow"].reduce((n,id)=>n+Number(document.getElementById(id).value||0),0);
  document.getElementById("qosWeightNote").textContent="Total bobot: "+total+"%"+(total===100?" • valid":" • sebaiknya 100%");
 }
-["qosWanDown","qosWanUp","qosEnabled","qosMethod","qosHigh","qosNormal","qosLow"].forEach(id=>document.getElementById(id).addEventListener("input",updateQosSummary));
-document.getElementById("qosPreviewSave").addEventListener("click",()=>{updateQosSummary();const d=Number(document.getElementById("qosWanDown").value),u=Number(document.getElementById("qosWanUp").value),total=Number(document.getElementById("qosHigh").value)+Number(document.getElementById("qosNormal").value)+Number(document.getElementById("qosLow").value);if(d<=0||u<=0||total!==100){alert("Periksa nilai bandwidth dan pastikan total bobot prioritas 100%.");return}alert("Rancangan QoS valid untuk pratinjau. Belum ada perubahan yang dikirim ke router.")});
-document.getElementById("qosPreviewReset").addEventListener("click",()=>{document.getElementById("qosWanDown").value=50;document.getElementById("qosWanUp").value=10;document.getElementById("qosLimitDown").value=48;document.getElementById("qosLimitUp").value=9;document.getElementById("qosEnabled").value="on";document.getElementById("qosMethod").value="weighted";document.getElementById("qosHigh").value=50;document.getElementById("qosNormal").value=35;document.getElementById("qosLow").value=15;updateQosSummary()});
+["qosEnabled","qosMethod","qosHigh","qosNormal","qosLow"].forEach(id=>document.getElementById(id).addEventListener("input",updateQosSummary));
+document.getElementById("qosPreviewSave").addEventListener("click",()=>{updateQosSummary();const total=Number(document.getElementById("qosHigh").value)+Number(document.getElementById("qosNormal").value)+Number(document.getElementById("qosLow").value);if(total!==100){alert("Pastikan total bobot prioritas 100%.");return}alert("Rancangan QoS valid untuk pratinjau. Deteksi bandwidth otomatis belum aktif sampai adapter router dan pengukuran ISP diintegrasikan.")});
+document.getElementById("qosPreviewReset").addEventListener("click",()=>{document.getElementById("qosEnabled").value="on";document.getElementById("qosMethod").value="weighted";document.getElementById("qosHigh").value=50;document.getElementById("qosNormal").value=35;document.getElementById("qosLow").value=15;updateQosSummary()});
 document.querySelectorAll("[data-admin-jump]").forEach(el=>{const go=()=>document.getElementById(el.dataset.adminJump).scrollIntoView({behavior:"smooth",block:"start"});el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 updateQosSummary();
 
