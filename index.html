@@ -219,8 +219,12 @@
 </main></div>
 <script>
 const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-pppoe-static":"Internet / PPPoE Statik","internet-pppoe-dynamic":"Internet / PPPoE Dinamik","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi"};
-function showPage(id){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id];if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
-document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=a.dataset.page;showPage(id)}));
+let activeRoute=null;
+function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
+function syncRouteFromLocation(){const id=location.hash.replace(/^#/,"")||"status";if(id!==activeRoute)showPage(id,{history:false})}
+document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page)}));
+window.addEventListener("popstate",syncRouteFromLocation);
+window.addEventListener("hashchange",syncRouteFromLocation);
 function updateRouterFields(){const v=document.getElementById("routerType").value;document.getElementById("staticFields").style.display=v==="static"?"block":"none";document.getElementById("pppoeFields").style.display=v.startsWith("pppoe")?"block":"none";document.getElementById("pppoeIpField").style.display=v==="pppoe-static"?"block":"none";updatePppoeDns()}function updatePppoeDns(){const mode=document.getElementById("pppoeDnsType");document.getElementById("pppoeManualDns").style.display=mode&&mode.value==="manual"?"block":"none"}document.getElementById("routerType").addEventListener("change",updateRouterFields);document.getElementById("pppoeDnsType").addEventListener("change",updatePppoeDns);updateRouterFields();
 document.getElementById("wispIpMode").addEventListener("change",e=>{document.getElementById("wispStaticFields").hidden=e.target.value!=="static"});
 document.getElementById("repSsidMode").addEventListener("change",e=>{document.getElementById("repCustomSsidField").hidden=e.target.value!=="custom"});
