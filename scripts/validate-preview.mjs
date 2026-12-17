@@ -7,7 +7,7 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 
 const requiredRoutes = [
   "status", "internet", "internet-router", "internet-wisp", "internet-repeater",
-  "lan", "wireless", "clients", "qos", "system"
+  "lan", "wireless", "clients", "qos", "security", "advanced", "system"
 ];
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
@@ -50,6 +50,10 @@ assert(html.includes("Dynamic QoS"), "Dynamic QoS preview section missing");
 assert(html.includes("qosBusyThreshold") && html.includes("qosIdleThreshold"), "Dynamic QoS busy/idle thresholds missing");
 assert(html.includes("wifi2Enabled"), "Optional second SSID preview control missing");
 assert(html.includes("lanPreviewSave"), "LAN/DHCP preview save control missing");
+assert(html.includes("Parental Controls"), "Security/parental controls preview missing");
+assert(html.includes("DHCP Reservation") && html.includes("Port Forwarding"), "Advanced network tools preview missing");
+assert(html.includes("Bandwidth Control Bawaan"), "Native bandwidth control section missing");
+assert(html.includes("Dynamic QoS JR_NET"), "Separate experimental Dynamic QoS section missing");
 
 // Check that every literal DOM lookup resolves to an element in the HTML.
 const literalDomIds = [...html.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((match) => match[1]);
