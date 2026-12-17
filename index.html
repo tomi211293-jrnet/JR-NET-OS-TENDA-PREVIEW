@@ -15,7 +15,13 @@
 <div class="nav-label">MENU UTAMA</div><nav class="nav">
 <a href="#status" data-page="status" class="active"><span>▦</span>Status</a>
 <a href="#internet" data-page="internet" id="internetNav"><span>⌁</span>Internet <span style="margin-left:auto">⌄</span></a>
-<a href="#lan" data-page="lan"><span>▤</span>LAN & DHCP</a><a href="#wireless" data-page="wireless"><span>◉</span>Wireless</a><a href="#clients" data-page="clients"><span>⌘</span>Perangkat Online</a><a href="#qos" data-page="qos"><span>⇅</span>QoS & Bandwidth</a><a href="#system" data-page="system"><span>⚙</span>Administrasi</a>
+<a href="#lan" data-page="lan"><span>▤</span>LAN & DHCP</a>
+<a href="#wireless" data-page="wireless"><span>◉</span>Wireless</a>
+<a href="#clients" data-page="clients"><span>⌘</span>Perangkat Online</a>
+<a href="#qos" data-page="qos"><span>⇅</span>QoS & Bandwidth</a>
+<a href="#security" data-page="security"><span>🛡</span>Keamanan</a>
+<a href="#advanced" data-page="advanced"><span>⚙</span>Advanced</a>
+<a href="#system" data-page="system"><span>⚙</span>Administrasi</a>
 </nav></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">NETWORK CONTROL CENTER</div><h1 id="pageTitle">Status</h1><div class="router">Manajemen router • JR_NET OS</div></div><div class="pill">● MODE PRATINJAU</div></header>
 <section hidden class="page active" id="page-status"><div class="intro"><div><h2>Status Router</h2><p>Ringkasan kondisi perangkat dan jaringan.</p></div><div class="tag">READ-ONLY • DEMO</div></div>
@@ -96,7 +102,17 @@
 <div class="card"><div class="metric-label">KAPASITAS QOS EFEKTIF</div><div class="metric" id="qosEffectiveCapacity">Menunggu deteksi</div><div class="sub">Mengikuti nilai terendah antara link WAN dan kapasitas ISP</div></div>
 </div>
 <div class="hint">Catatan perangkat: N301 V2.0 memiliki 1 port WAN dan 3 port LAN 10/100 Mbps. Wi-Fi berlabel hingga 300 Mbps adalah angka link nirkabel teoretis, bukan kapasitas internet WAN. Pada router gigabit, batas port akan mengikuti kemampuan gigabit perangkat tersebut.</div>
-<div class="section"><h3>2. Kebijakan QoS</h3><small>Aturan pembagian trafik</small></div>
+<div class="section"><h3>2. Bandwidth Control Bawaan</h3><small>Fungsi pembatasan perangkat yang didokumentasikan Tenda</small></div>
+<div class="card form-card" style="margin-bottom:14px">
+<div class="info"><span>Fungsi panduan</span><b>Limit bandwidth dan blokir perangkat</b></div>
+<div class="field"><label>Perangkat target</label><select id="nativeBwDevice"><option value="">Menunggu daftar perangkat</option></select></div>
+<div class="field"><label>Status pembatasan</label><select id="nativeBwEnabled"><option value="off" selected>Nonaktif</option><option value="on">Aktif (rancangan)</option></select></div>
+<div class="field"><label>Batas download (Kbps)</label><input id="nativeBwDownload" type="number" min="0" placeholder="Belum terhubung"></div>
+<div class="field"><label>Batas upload (Kbps)</label><input id="nativeBwUpload" type="number" min="0" placeholder="Belum terhubung"></div>
+<button class="btn" type="button" disabled>Bandwidth Control belum terhubung</button>
+<p class="hint">Ini adalah fitur bawaan yang terpisah dari Dynamic QoS JR_NET. Skema limit dan satuannya harus diperiksa pada firmware .58.</p>
+</div>
+<div class="section"><h3>3. Dynamic QoS JR_NET (eksperimental)</h3><small>Prioritas paket dan pembagian berbobot saat trafik padat</small></div>
 <div class="card" style="margin-bottom:14px">
 <div class="section"><h3>Mode Dynamic QoS</h3><small>Otomatis menyesuaikan kepadatan jaringan</small></div>
 <div class="grid" style="margin-bottom:8px">
@@ -150,6 +166,77 @@
 </div>
 <div class="section"><h3>4. Ringkasan Aturan</h3><small>Periksa sebelum integrasi</small></div>
 <div class="card"><div class="info"><span>Bandwidth download tersedia</span><b id="qosSummaryDown">50 Mbps</b></div><div class="info"><span>Bandwidth upload tersedia</span><b id="qosSummaryUp">10 Mbps</b></div><div class="info"><span>Status QoS rancangan</span><b id="qosSummaryState">Aktif</b></div><div class="info"><span>Metode pembagian</span><b id="qosSummaryMethod">Prioritas berbobot</b></div><button class="btn" type="button" id="qosPreviewSave">Simpan Rancangan</button> <button class="btn secondary" type="button" id="qosPreviewReset">Kembalikan Contoh</button><p class="hint">Tombol hanya memvalidasi dan memperbarui ringkasan pratinjau. Tidak ada konfigurasi yang dikirim ke router.</p></div>
+</section>
+
+<section class="page" id="page-security">
+<div class="intro"><div><h2>Keamanan & Kontrol Akses</h2><p>Kontrol akses perangkat dan jadwal penggunaan internet.</p></div><div class="tag">SECURITY • PREVIEW</div></div>
+<div class="notice">Fitur Parental Controls tercantum pada panduan N301 V2.0. Semua pengaturan di halaman ini hanya rancangan antarmuka; belum membaca atau mengubah router. Dukungan dan bentuk data pada firmware V12.01.01.58 tetap harus diverifikasi.</div>
+<div class="cols">
+<div class="card form-card">
+<div class="section"><h3>Parental Controls</h3><small>Jadwal akses internet per perangkat</small></div>
+<div class="field"><label>Perangkat target</label><select id="parentalDevice"><option value="">Menunggu daftar perangkat router</option></select></div>
+<div class="field"><label>Status aturan</label><select id="parentalEnabled"><option value="off" selected>Nonaktif</option><option value="on">Aktif (rancangan)</option></select></div>
+<div class="field"><label>Waktu mulai diizinkan</label><input id="parentalStart" type="time" value="07:00"></div>
+<div class="field"><label>Waktu selesai diizinkan</label><input id="parentalEnd" type="time" value="22:00"></div>
+<div class="field"><label>Hari berlaku</label><div class="check-grid"><label><input type="checkbox" checked> Senin</label><label><input type="checkbox" checked> Selasa</label><label><input type="checkbox" checked> Rabu</label><label><input type="checkbox" checked> Kamis</label><label><input type="checkbox" checked> Jumat</label><label><input type="checkbox"> Sabtu</label><label><input type="checkbox"> Minggu</label></div></div>
+<div class="field"><label>Pembatasan website</label><select id="parentalWebMode"><option value="off">Nonaktif</option><option value="permit">Hanya izinkan daftar</option><option value="forbid">Blokir daftar tertentu</option></select></div>
+<div class="field"><label>Daftar domain (satu per baris)</label><textarea id="parentalDomains" rows="3" placeholder="contoh.com"></textarea></div>
+<button class="btn" type="button" disabled>Aturan belum terhubung ke router</button>
+</div>
+<div class="card">
+<h3>Perlindungan akses</h3>
+<div class="info"><span>Login administrator</span><b>Dikelola melalui autentikasi native</b></div>
+<div class="info"><span>Remote Web Management</span><b>Disarankan nonaktif dari WAN</b></div>
+<div class="info"><span>WPS</span><b>Disarankan nonaktif</b></div>
+<div class="notice">Kontrol website pada router lama dapat bergantung pada DNS dan metode filtering yang tersedia. Jangan menganggapnya setara firewall modern atau pemfilteran HTTPS penuh.</div>
+</div>
+</div>
+</section>
+<section class="page" id="page-advanced">
+<div class="intro"><div><h2>Advanced</h2><p>Fitur jaringan lanjutan yang tercantum dalam panduan Tenda N301 V2.0.</p></div><div class="tag">ADVANCED • PREVIEW</div></div>
+<div class="notice">Seluruh kontrol berikut masih pratinjau. Operasi port, DNS dinamis, DMZ, dan UPnP dapat membuka akses dari internet ke jaringan lokal. Jangan aktifkan tanpa kebutuhan, target, dan aturan firewall yang jelas.</div>
+<div class="cols">
+<div class="card form-card">
+<div class="section"><h3>DHCP Reservation</h3><small>Ikatan IP tetap berdasarkan MAC</small></div>
+<div class="field"><label>IP Address</label><input id="advReserveIp" placeholder="192.168.0.120"></div>
+<div class="field"><label>MAC Address</label><input id="advReserveMac" placeholder="AA:BB:CC:DD:EE:FF"></div>
+<div class="field"><label>Nama perangkat</label><input id="advReserveName" placeholder="Nama perangkat"></div>
+<button class="btn" type="button" disabled>Tambah reservasi (belum terhubung)</button>
+</div>
+<div class="card form-card">
+<div class="section"><h3>Port Forwarding</h3><small>Pemetaan port WAN ke perangkat LAN</small></div>
+<div class="field"><label>Nama aturan</label><input id="advForwardName" placeholder="Web Server"></div>
+<div class="field"><label>Protokol</label><select id="advForwardProtocol"><option>TCP</option><option>UDP</option><option>TCP/UDP</option></select></div>
+<div class="field"><label>Port eksternal</label><input id="advForwardExternal" type="number" min="1" max="65535" placeholder="8080"></div>
+<div class="field"><label>IP perangkat LAN</label><input id="advForwardIp" placeholder="192.168.0.120"></div>
+<div class="field"><label>Port internal</label><input id="advForwardInternal" type="number" min="1" max="65535" placeholder="80"></div>
+<button class="btn" type="button" disabled>Tambah aturan (belum terhubung)</button>
+</div>
+</div>
+<div class="cols" style="margin-top:14px">
+<div class="card form-card">
+<div class="section"><h3>DDNS</h3><small>Domain dinamis untuk IP WAN</small></div>
+<div class="field"><label>Status DDNS</label><select id="advDdnsEnabled"><option value="off" selected>Nonaktif</option><option value="on">Aktif (rancangan)</option></select></div>
+<div class="field"><label>Penyedia</label><select id="advDdnsProvider"><option value="noip">No-IP</option><option value="dyndns">DynDNS</option><option value="oray">Oray</option></select></div>
+<div class="field"><label>Nama domain</label><input id="advDdnsDomain" placeholder="namadomain.example"></div>
+<div class="field"><label>Username penyedia</label><input id="advDdnsUser" autocomplete="off"></div>
+<div class="field"><label>Password penyedia</label><input id="advDdnsPassword" type="password" autocomplete="new-password"></div>
+<button class="btn" type="button" disabled>DDNS belum terhubung</button>
+<p class="hint">Jangan memasukkan kredensial pada pratinjau publik.</p>
+</div>
+<div class="card form-card">
+<div class="section"><h3>DMZ Host</h3><small>Mengekspos satu host LAN ke koneksi WAN</small></div>
+<div class="field"><label>Status DMZ</label><select id="advDmzEnabled"><option value="off" selected>Nonaktif</option><option value="on">Aktif (rancangan)</option></select></div>
+<div class="field"><label>IP host DMZ</label><input id="advDmzIp" placeholder="192.168.0.120"></div>
+<div class="notice">DMZ mengurangi perlindungan firewall router untuk host tujuan. Biarkan nonaktif kecuali benar-benar diperlukan.</div>
+<button class="btn" type="button" disabled>DMZ belum terhubung</button>
+</div>
+</div>
+<div class="card form-card" style="margin-top:14px">
+<div class="section"><h3>UPnP</h3><small>Permintaan pemetaan port otomatis dari aplikasi LAN</small></div>
+<div class="field"><label>UPnP</label><select id="advUpnpEnabled"><option value="off" selected>Nonaktif (rancangan aman)</option><option value="on">Aktifkan (rancangan)</option></select></div>
+<button class="btn" type="button" disabled>UPnP belum terhubung</button>
+</div>
 </section>
 <section class="page" id="page-system">
 <div class="intro"><div><h2>Administrasi & Keamanan</h2><p>Kelola akun, keamanan akses, sesi, sistem, dan pemeliharaan router.</p></div><div class="tag">ADMIN CENTER</div></div>
