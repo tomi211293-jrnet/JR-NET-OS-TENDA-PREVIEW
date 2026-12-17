@@ -46,6 +46,14 @@ assert(html.includes("qosBusyThreshold") && html.includes("qosIdleThreshold"), "
 assert(html.includes("wifi2Enabled"), "Optional second SSID preview control missing");
 assert(html.includes("lanPreviewSave"), "LAN/DHCP preview save control missing");
 
+// Public preview must never attempt to contact or modify a real router.
+assert(!/\\bfetch\\s*\\(/i.test(html), "Preview must not make network fetch requests");
+assert(!/\\bXMLHttpRequest\\b/i.test(html), "Preview must not use XMLHttpRequest");
+assert(!/\\bWebSocket\\b/i.test(html), "Preview must not open WebSocket connections");
+assert(!/\\bsendBeacon\\s*\\(/i.test(html), "Preview must not send background beacons");
+assert(!/\\bnew\\s+EventSource\\s*\\(/i.test(html), "Preview must not open EventSource connections");
+assert(!/action\\s*=\\s*["'][^"']*(?:192\\.168\\.|10\\.)/i.test(html), "Preview forms must not submit to a router address");
+
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((source) => source.trim().length > 0);
