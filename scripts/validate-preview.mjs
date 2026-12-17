@@ -51,6 +51,23 @@ assert(html.includes("qosBusyThreshold") && html.includes("qosIdleThreshold"), "
 assert(html.includes("wifi2Enabled"), "Optional second SSID preview control missing");
 assert(html.includes("lanPreviewSave"), "LAN/DHCP preview save control missing");
 
+// Check that every literal DOM lookup resolves to an element in the HTML.
+const literalDomIds = [...html.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((match) => match[1]);
+const missingDomIds = [...new Set(literalDomIds.filter((id) => !ids.includes(id)))];
+assert(missingDomIds.length === 0, `JavaScript references missing DOM id(s): ${missingDomIds.join(", ")}`);
+
+// Every declared navigation target must resolve to a page section.
+const pageIds = new Set([...html.matchAll(/id="page-([^"]+)"/g)].map((match) => match[1]));
+const navTargets = [...html.matchAll(/data-page="([^"]+)"/g)].map((match) => match[1]);
+const missingRoutes = [...new Set(navTargets.filter((route) => !pageIds.has(route)))];
+assert(missingRoutes.length === 0, `Navigation target(s) without page section: ${missingRoutes.join(", ")}`);
+
+// Router mode selector must drive visibility of DHCP/static/PPPoE fields.
+assert(html.includes('addEventListener("change",updateRouterFields)'), "WAN selector change handler missing");
+assert(html.includes('v.startsWith("pppoe")'), "PPPoE fields must be controlled by WAN selector");
+assert(html.includes('v==="pppoe-static"'), "Static PPPoE IP field condition missing");
+assert(html.includes('function updatePppoeDns()'), "PPPoE DNS mode handler missing");
+
 // Public preview must never attempt to contact or modify a real router.
 assert(!/\bfetch\s*\(/i.test(html), "Preview must not make network fetch requests");
 assert(!/\bXMLHttpRequest\b/i.test(html), "Preview must not use XMLHttpRequest");
