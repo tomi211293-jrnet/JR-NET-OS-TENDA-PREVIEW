@@ -8,7 +8,7 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 const requiredRoutes = [
   "status", "internet", "internet-router", "internet-wisp", "internet-repeater",
   "lan", "wireless", "clients", "qos", "security", "advanced", "system",
-  "admin-account", "admin-security", "admin-time", "admin-backup", "admin-maintenance"
+  "admin-account", "admin-security", "admin-sessions", "admin-time", "admin-backup", "admin-maintenance"
 ];
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
@@ -46,6 +46,9 @@ assert(!/lease[\s_-]*time|masa sewa/i.test(html), "DHCP lease-time UI/text must 
 assert(html.includes("function showPage"), "Page navigation function missing");
 assert(html.includes('data-admin-jump="adminAccount"') && html.includes('id="page-admin-account"'), "Administration account card must open its own page");
 assert(html.includes('data-admin-jump="adminSecurity"') && html.includes('id="page-admin-security"'), "Administration security card must open its own page");
+assert(html.includes('data-admin-jump="adminSessions"') && html.includes('id="page-admin-sessions"'), "Administration sessions card must open its own page");
+assert(/adminSessions:"admin-sessions"/.test(html.match(/const go=\(\)=>showPage\(\(\{([^}]+)\}\)\[a\.dataset\.adminJump\]\)/)?.[1] ?? ""), "Active Sessions card click handler must route to admin-sessions");
+assert(!html.includes('document.getElementById(el.dataset.adminJump).scrollIntoView'), "Obsolete scroll-only admin card click handler must be removed");
 assert(html.includes('data-admin-jump="adminTime"') && html.includes('id="page-admin-time"'), "Administration time card must open its own page");
 assert(html.includes('adminTime:"admin-time"'), "Time navigation must not open the security page");
 assert(/adminTime:"admin-time"/.test(html.match(/const go=\(\)=>showPage\(\(\{([^}]+)\}\)\[a\.dataset\.adminJump\]\)/)?.[1] ?? ""), "Waktu & Sistem card click handler must route to admin-time");
