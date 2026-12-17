@@ -250,6 +250,7 @@
 </div>
 </section>
 <section class="page" id="page-admin-account"><div class="intro"><div><h2>Akun & Login</h2><p>Pengelolaan akun JR_NET OS dan login administrator router.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
+<div class="cols" style="margin-bottom:14px"><div class="card"><div class="metric-label">AKUN JR_NET OS</div><h3 style="margin:7px 0">Akun dashboard terpisah</h3><p class="hint">Dipakai untuk masuk ke antarmuka JR_NET OS. Nantinya dikelola oleh backend autentikasi JR_NET OS, bukan oleh firmware Tenda.</p><div class="info"><span>Identitas login</span><b>Username + password</b></div></div><div class="card"><div class="metric-label">AKUN ADMIN T E N D A</div><h3 style="margin:7px 0">Login router bawaan</h3><p class="hint">Kredensial untuk halaman native Tenda. Tidak disalin, tidak disamakan, dan tidak disimpan sebagai akun JR_NET OS.</p><div class="info"><span>Metode pada firmware .56 yang dianalisis</span><b>Password saja</b></div></div></div>
 <div class="section" id="adminAccount"><h3>Akun Administrator JR_NET OS</h3><small>Rancangan akun antarmuka</small></div>
 <div class="card form-card">
 <div class="info"><span>Status akun lokal</span><b>Belum diaktifkan</b></div>
@@ -259,7 +260,7 @@
 <div class="field"><label>Password baru</label><input disabled type="password" placeholder="Tidak menerima kredensial pada pratinjau"></div>
 <div class="field"><label>Konfirmasi password baru</label><input disabled type="password" placeholder="Tidak menerima kredensial pada pratinjau"></div>
 <button class="btn" type="button" disabled>Ubah Akun JR_NET OS</button>
-<p class="hint">Akun JR_NET OS harus menggunakan backend autentikasi yang aman. GitHub Pages ini hanya pratinjau dan tidak menyimpan atau memeriksa password.</p>
+<p class="hint">Rancangan kebijakan saat backend dibuat: password disimpan dalam bentuk hash kuat di server, sesi memakai cookie HttpOnly + Secure + SameSite, ada pembatasan percobaan login, dan logout mencabut sesi. GitHub Pages ini tidak menerima, memeriksa, atau menyimpan password.</p>
 </div>
 <div class="section" id="adminRouterLogin"><h3>Login Administrator Bawaan Tenda</h3><small>Autentikasi router</small></div>
 <div class="card form-card">
