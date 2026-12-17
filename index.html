@@ -41,6 +41,7 @@
 <a href="#lan" data-page="lan"><span>▤</span>LAN & DHCP</a>
 <a href="#wireless" data-page="wireless"><span>◉</span>Wireless</a>
 <a href="#clients" data-page="clients"><span>⌘</span>Perangkat Online</a>
+<a href="#user" data-page="user"><span>👤</span>Portal User</a>
 <a href="#qos" data-page="qos"><span>⇅</span>QoS & Bandwidth</a>
 <a href="#system" data-page="system"><span>⚙</span>Administrasi</a>
 </nav></aside>
@@ -270,6 +271,33 @@
 <button class="btn" type="button" disabled>UPnP belum terhubung</button>
 </div>
 </section>
+<section class="page" id="page-user">
+<div class="intro"><div><h2>Portal User</h2><p>Pengaturan WiFi pribadi dan pengelolaan perangkat HP yang terhubung.</p></div><div class="tag">AKSES TERBATAS • USER</div></div>
+<div class="notice">Hak akses User hanya untuk mengganti nama/password WiFi dan memblokir perangkat yang terhubung. Menu Admin, Internet, LAN, DHCP, QoS, dan sistem tidak termasuk hak akses User. Data dan aksi di halaman ini masih simulasi pratinjau.</div>
+<div class="section"><h3>1. Nama & Password WiFi</h3><small>Pengaturan jaringan nirkabel</small></div>
+<div class="card form-card">
+<div class="field"><label>Nama WiFi (SSID)</label><input id="userWifiSsid" maxlength="32" value="JR_NET" placeholder="Masukkan nama WiFi"></div>
+<div class="field"><label>Password WiFi baru</label><input id="userWifiPassword" type="password" minlength="8" maxlength="63" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
+<div class="field"><label>Ulangi password WiFi</label><input id="userWifiPasswordConfirm" type="password" minlength="8" maxlength="63" autocomplete="new-password" placeholder="Ulangi password baru"></div>
+<button class="btn" type="button" id="userWifiPreviewSave">Simpan Perubahan WiFi (Pratinjau)</button>
+<p class="hint">Setelah diterapkan sungguhan, perangkat WiFi akan terputus dan harus tersambung kembali menggunakan password baru. Password tidak akan ditampilkan atau disimpan pada pratinjau ini.</p>
+</div>
+<div class="section"><h3>2. Blokir HP yang Terhubung</h3><small>Pilih perangkat yang ingin diblokir</small></div>
+<div class="card">
+<div class="info"><span>Perangkat HP terdeteksi</span><b id="userPhoneCount">Contoh simulasi: 2 perangkat</b></div>
+<div class="table-wrap">
+<table style="min-width:560px">
+<thead><tr><th>Nama Perangkat</th><th>Alamat IP</th><th>MAC Address</th><th>Status</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td>Android • Contoh 1</td><td>Belum dibaca</td><td>Belum dibaca</td><td><span class="tag" data-user-block-state="phone1">Terhubung (demo)</span></td><td><button class="btn secondary" type="button" data-user-block="phone1">Blokir (simulasi)</button></td></tr>
+<tr><td>iPhone • Contoh 2</td><td>Belum dibaca</td><td>Belum dibaca</td><td><span class="tag" data-user-block-state="phone2">Terhubung (demo)</span></td><td><button class="btn secondary" type="button" data-user-block="phone2">Blokir (simulasi)</button></td></tr>
+</tbody>
+</table>
+</div>
+<p class="hint">Daftar di atas hanya contoh tampilan, bukan perangkat yang benar-benar sedang terhubung. Daftar asli nantinya menampilkan nama perangkat, IP, dan MAC dari router.</p>
+</div>
+<div class="notice">Catatan keamanan: pemblokiran nyata harus memakai mekanisme kontrol akses WiFi yang benar-benar didukung firmware .58. Tombol simulasi di sini tidak memutus koneksi perangkat dan belum mengirim perintah ke router.</div>
+</section>
 <section class="page" id="page-system">
 <div class="intro"><div><h2>Administrasi & Keamanan</h2><p>Kelola akun, keamanan akses, sesi, sistem, dan pemeliharaan router.</p></div><div class="tag">ADMIN CENTER</div></div>
 <div class="mode-grid" style="margin-bottom:14px">
@@ -372,7 +400,7 @@
 <div class="notice">PENTING: Ini masih prototipe antarmuka. Tombol simpan hanya menampilkan pemberitahuan demo; belum membaca atau mengubah konfigurasi router. Integrasi dilakukan setelah API dan autentikasi firmware diverifikasi.</div><footer class="foot">JR_NET OS • Experimental build</footer>
 </main></div>
 <script>
-const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi","admin-account":"Akun & Login","admin-security":"Keamanan","admin-sessions":"Sesi Aktif","admin-time":"Waktu & Sistem","admin-backup":"Backup & Pemulihan","admin-maintenance":"Pemeliharaan Sistem"};
+const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",user:"Portal User",qos:"QoS & Bandwidth",system:"Administrasi","admin-account":"Akun & Login","admin-security":"Keamanan","admin-sessions":"Sesi Aktif","admin-time":"Waktu & Sistem","admin-backup":"Backup & Pemulihan","admin-maintenance":"Pemeliharaan Sistem"};
 let activeRoute=null;
 function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.querySelectorAll("[data-admin-jump]").forEach(a=>a.classList.toggle("selected",({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-sessions",adminTime:"admin-time",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
 function syncRouteFromLocation(){const id=location.hash.replace(/^#/,"")||"status";if(id!==activeRoute)showPage(id,{history:false})}
@@ -486,6 +514,26 @@ document.getElementById("wifiPreviewReset").addEventListener("click",()=>{
 });
 updateLanPreview();updateWirelessPreview();
 
+document.getElementById("userWifiPreviewSave").addEventListener("click",()=>{
+ const ssid=document.getElementById("userWifiSsid").value.trim();
+ const pass=document.getElementById("userWifiPassword").value;
+ const confirm=document.getElementById("userWifiPasswordConfirm").value;
+ if(!ssid||ssid.length>32){alert("Nama WiFi harus diisi dan maksimal 32 karakter.");return}
+ if(pass.length<8||pass.length>63){alert("Password WiFi harus 8–63 karakter.");return}
+ if(pass!==confirm){alert("Konfirmasi password belum sama.");return}
+ alert("Data perubahan WiFi valid untuk pratinjau. Belum ada perubahan yang dikirim ke router.");
+ document.getElementById("userWifiPassword").value="";
+ document.getElementById("userWifiPasswordConfirm").value="";
+});
+document.querySelectorAll("[data-user-block]").forEach(button=>button.addEventListener("click",()=>{
+ const id=button.dataset.userBlock,state=document.querySelector('[data-user-block-state="'+id+'"]');
+ const blocked=button.dataset.blocked!=="true";
+ button.dataset.blocked=String(blocked);
+ button.textContent=blocked?"Batal (simulasi)":"Blokir (simulasi)";
+ state.textContent=blocked?"Ditandai diblokir (demo)":"Terhubung (demo)";
+ state.style.borderColor=blocked?"#a85c5c":"";
+ state.style.color=blocked?"#ffaaaa":"";
+}));
 function demoNotice(){alert("Mode pratinjau: pengaturan belum dikirim ke router. Fitur ini akan diaktifkan setelah integrasi API diverifikasi.")}
 showPage(location.hash.replace("#","")||"status");
 </script></body></html>
