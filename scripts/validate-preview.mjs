@@ -48,6 +48,7 @@ assert(html.includes('data-admin-jump="adminAccount"') && html.includes('id="pag
 assert(html.includes('data-admin-jump="adminSecurity"') && html.includes('id="page-admin-security"'), "Administration security card must open its own page");
 assert(html.includes('data-admin-jump="adminTime"') && html.includes('id="page-admin-time"'), "Administration time card must open its own page");
 assert(html.includes('adminTime:"admin-time"'), "Time navigation must not open the security page");
+assert(/adminTime:"admin-time"/.test(html.match(/const go=\(\)=>showPage\(\(\{([^}]+)\}\)\[a\.dataset\.adminJump\]\)/)?.[1] ?? ""), "Waktu & Sistem card click handler must route to admin-time");
 assert(html.includes('data-admin-jump="adminBackup"') && html.includes('id="page-admin-backup"'), "Administration backup card must open its own page");
 assert(html.includes('data-admin-jump="adminMaintenance"') && html.includes('id="page-admin-maintenance"'), "Administration maintenance card must open its own page");
 assert(html.includes("history.pushState"), "Browser history pushState handling missing");
