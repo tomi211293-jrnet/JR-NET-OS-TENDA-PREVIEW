@@ -13,10 +13,10 @@ const requiredRoutes = [
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-assert(duplicates.length === 0, \`Duplicate HTML id(s): \${[...new Set(duplicates)].join(", ")}\`);
+assert(duplicates.length === 0, `Duplicate HTML id(s): ${[...new Set(duplicates)].join(", ")}`);
 
 for (const route of requiredRoutes) {
-  assert(html.includes(\`id="page-\${route}"\`), \`Missing page section: \${route}\`);
+  assert(html.includes(`id="page-${route}"`), `Missing page section: ${route}`);
 }
 
 const navMatch = html.match(/<nav class="nav">([\s\S]*?)<\/nav>/i);
@@ -47,26 +47,26 @@ assert(html.includes("wifi2Enabled"), "Optional second SSID preview control miss
 assert(html.includes("lanPreviewSave"), "LAN/DHCP preview save control missing");
 
 // Public preview must never attempt to contact or modify a real router.
-assert(!/\\bfetch\\s*\\(/i.test(html), "Preview must not make network fetch requests");
-assert(!/\\bXMLHttpRequest\\b/i.test(html), "Preview must not use XMLHttpRequest");
-assert(!/\\bWebSocket\\b/i.test(html), "Preview must not open WebSocket connections");
-assert(!/\\bsendBeacon\\s*\\(/i.test(html), "Preview must not send background beacons");
-assert(!/\\bnew\\s+EventSource\\s*\\(/i.test(html), "Preview must not open EventSource connections");
-assert(!/action\\s*=\\s*["'][^"']*(?:192\\.168\\.|10\\.)/i.test(html), "Preview forms must not submit to a router address");
+assert(!/\bfetch\s*\(/i.test(html), "Preview must not make network fetch requests");
+assert(!/\bXMLHttpRequest\b/i.test(html), "Preview must not use XMLHttpRequest");
+assert(!/\bWebSocket\b/i.test(html), "Preview must not open WebSocket connections");
+assert(!/\bsendBeacon\s*\(/i.test(html), "Preview must not send background beacons");
+assert(!/\bnew\s+EventSource\s*\(/i.test(html), "Preview must not open EventSource connections");
+assert(!/action\s*=\s*["'][^"']*(?:192\.168\.|10\.)/i.test(html), "Preview forms must not submit to a router address");
 
 const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((source) => source.trim().length > 0);
 assert(inlineScripts.length > 0, "No inline application script found");
 for (let i = 0; i < inlineScripts.length; i++) {
-  try { new vm.Script(inlineScripts[i], { filename: \`index.html:inline-script-\${i + 1}\` }); }
-  catch (error) { failures.push(\`Inline JavaScript syntax error: \${error.message}\`); }
+  try { new vm.Script(inlineScripts[i], { filename: `index.html:inline-script-${i + 1}` }); }
+  catch (error) { failures.push(`Inline JavaScript syntax error: ${error.message}`); }
 }
 
 if (failures.length) {
   console.error("JR_NET OS preview validation FAILED:");
-  for (const failure of failures) console.error(\`- \${failure}\`);
+  for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log(\`JR_NET OS preview validation PASSED (\${requiredRoutes.length} routes, \${ids.length} unique IDs, \${inlineScripts.length} inline script).\`);
+  console.log(`JR_NET OS preview validation PASSED (${requiredRoutes.length} routes, ${ids.length} unique IDs, ${inlineScripts.length} inline script).`);
 }
