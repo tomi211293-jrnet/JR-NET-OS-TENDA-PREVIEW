@@ -1,0 +1,64 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const failures = [];
+const assert = (condition, message) => { if (!condition) failures.push(message); };
+
+const requiredRoutes = [
+  "status", "internet", "internet-router", "internet-pppoe-static",
+  "internet-pppoe-dynamic", "internet-wisp", "internet-repeater",
+  "lan", "wireless", "clients", "qos", "system"
+];
+
+const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((m) => m[1]);
+const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+assert(duplicates.length === 0, `Duplicate HTML id(s): ${[...new Set(duplicates)].join(", ")}`);
+
+for (const route of requiredRoutes) {
+  assert(html.includes(`id="page-${route}"`), `Missing page section: ${route}`);
+}
+
+const navMatch = html.match(/<nav class="nav">([\\s\\S]*?)<\\/nav>/i);
+assert(Boolean(navMatch), "Primary navigation block not found");
+if (navMatch) {
+  const nav = navMatch[1];
+  assert(nav.includes('data-page="status"'), "Status menu missing");
+  assert(nav.includes('data-page="internet"'), "Internet menu missing");
+  assert(!nav.includes('data-page="internet-pppoe-static"'), "PPPoE Static must not be a top-level menu");
+  assert(!nav.includes('data-page="internet-pppoe-dynamic"'), "PPPoE Dynamic must not be a top-level menu");
+}
+
+const routerStart = html.indexOf('id="page-internet-router"');
+const routerEnd = html.indexOf("</section>", routerStart);
+const routerPage = routerStart >= 0 ? html.slice(routerStart, routerEnd >= 0 ? routerEnd : routerStart + 12000) : "";
+assert(routerPage.includes('data-page="internet-pppoe-static"'), "Router page must link to PPPoE Static");
+assert(routerPage.includes('data-page="internet-pppoe-dynamic"'), "Router page must link to PPPoE Dynamic");
+
+assert(html.includes("MODE PRATINJAU"), "Preview-mode banner missing");
+assert(!/lease[\\s_-]*time|masa sewa/i.test(html), "DHCP lease-time UI/text must remain removed");
+assert(html.includes("function showPage"), "Page navigation function missing");
+assert(html.includes("history.pushState"), "Browser history pushState handling missing");
+assert(html.includes('addEventListener("popstate",syncRouteFromLocation)'), "Browser Back/Forward handler missing");
+assert(html.includes('addEventListener("hashchange",syncRouteFromLocation)'), "Hash navigation handler missing");
+assert(html.includes("Dynamic QoS"), "Dynamic QoS preview section missing");
+assert(html.includes("qosBusyThreshold") && html.includes("qosIdleThreshold"), "Dynamic QoS busy/idle thresholds missing");
+assert(html.includes("wifi2Enabled"), "Optional second SSID preview control missing");
+assert(html.includes("lanPreviewSave"), "LAN/DHCP preview save control missing");
+
+const inlineScripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  .map((match) => match[1])
+  .filter((source) => source.trim().length > 0);
+assert(inlineScripts.length > 0, "No inline application script found");
+for (let i = 0; i < inlineScripts.length; i++) {
+  try { new vm.Script(inlineScripts[i], { filename: `index.html:inline-script-${i + 1}` }); }
+  catch (error) { failures.push(`Inline JavaScript syntax error: ${error.message}`); }
+}
+
+if (failures.length) {
+  console.error("JR_NET OS preview validation FAILED:");
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exitCode = 1;
+} else {
+  console.log(`JR_NET OS preview validation PASSED (${requiredRoutes.length} routes, ${ids.length} unique IDs, ${inlineScripts.length} inline script).`);
+}
