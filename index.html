@@ -9,6 +9,29 @@
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.side{width:220px}}
 @media(max-width:650px){.shell{display:block}.side{width:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 10px}.nav{display:flex;overflow-x:auto;overflow-y:visible;gap:4px;flex-wrap:nowrap}.nav-label{display:none}.nav>a{white-space:nowrap;padding:0 10px!important;font-size:12px}.subnav{margin:4px 0 8px 0!important;padding:7px 0 7px 10px!important;display:flex;flex-direction:column;gap:2px;overflow:visible;border-left:2px solid #29415d}.subnav:not(.open){display:none}.subnav>a{width:100%;white-space:nowrap}.router-subnav{display:flex;flex-direction:column;gap:2px;width:calc(100% - 18px);margin:2px 0 8px 18px!important;padding:5px 0 5px 10px!important;border-left:2px solid #2865d5}.router-subnav a{width:100%;white-space:nowrap;height:32px!important;min-height:32px!important}.main{padding:18px 13px}.top h1{font-size:21px}.intro{align-items:flex-start;flex-direction:column}.grid{gap:9px}.card{padding:13px}.metric{font-size:17px}.mode-grid{grid-template-columns:1fr}}
 .nav>a,.nav>a:focus,.nav>a:active,.nav>a.active{height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 12px!important;font-size:13px!important;font-weight:500!important;line-height:1.2!important;transform:none!important;scale:1!important;letter-spacing:normal!important}.nav>a.active{background:#17365a!important}.router-subnav{display:block;margin:2px 0 8px 16px;padding-left:9px;border-left:1px solid #29415d}.router-subnav a{height:34px!important;min-height:34px!important;padding:0 9px!important;font-size:12px!important;font-weight:500!important;transform:none!important}.router-subnav a.active{font-size:12px!important}.subnav>a{height:36px!important;min-height:36px!important;padding:0 10px!important;font-size:12px!important;transform:none!important}[hidden]{display:none!important}
+
+/* JR_NET visual network diagrams */
+.diagram-card{background:linear-gradient(145deg,#10243b,#0b192b);border:1px solid #294766;border-radius:15px;padding:16px;margin:14px 0 18px;overflow:hidden}
+.diagram-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.diagram-head h3{margin:0;font-size:14px}.diagram-head small{color:var(--muted);font-size:10px}
+.diagram-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center}
+.diagram-node{min-width:0;min-height:94px;padding:12px 7px;border:1px solid #315477;border-radius:12px;background:#122a44;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.diagram-node .node-icon{font-size:23px;line-height:1.2}.diagram-node b{font-size:11px}.diagram-node small{font-size:9px;color:var(--muted);line-height:1.3}
+.diagram-node.pending{border-style:dashed;border-color:#80683e;background:#241f18}
+.diagram-arrow{text-align:center;color:#49b8ff;font-size:20px;font-weight:700}
+.diagram-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;color:var(--muted);font-size:10px}
+.diagram-legend span{display:flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#8a9bb0}.dot.pending{background:#e5ae4f}.dot.ok{background:#42d392}
+.device-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.device-node{border:1px dashed #80683e;border-radius:11px;padding:13px 8px;text-align:center;background:#1d2024}
+.device-node b{display:block;font-size:11px;margin:5px 0}.device-node small{font-size:9px;color:var(--muted)}
+.qos-flow{display:grid;grid-template-columns:1fr 32px 1.5fr;gap:10px;align-items:center}
+.qos-source,.qos-output{border:1px solid #294766;background:#10243b;border-radius:12px;padding:12px}
+.qos-source{text-align:center}.qos-source b,.qos-output b{font-size:12px}
+.qos-classes{display:grid;gap:8px;margin-top:9px}
+.qos-class{display:grid;grid-template-columns:78px 1fr 42px;gap:8px;align-items:center;font-size:10px;color:#c6d7e9}
+.qos-bar{height:8px;background:#263c55;border-radius:10px;overflow:hidden}.qos-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#278fe6,#43d1d2);border-radius:10px;transition:width .2s}
+.qos-arrow{text-align:center;color:#49b8ff;font-size:23px}
+@media(max-width:650px){.diagram-card{padding:12px}.diagram-flow{grid-template-columns:1fr;gap:5px}.diagram-node{min-height:65px;flex-direction:row;justify-content:flex-start;text-align:left;padding:9px 12px}.diagram-node .node-icon{width:34px;font-size:22px}.diagram-node small{margin-left:auto;text-align:right}.diagram-arrow{transform:rotate(90deg);height:17px;line-height:17px}.device-map{grid-template-columns:repeat(2,minmax(0,1fr))}.qos-flow{grid-template-columns:1fr}.qos-arrow{transform:rotate(90deg);height:15px;line-height:15px}.qos-class{grid-template-columns:70px 1fr 38px}}
 </style></head>
 <body><div class="shell">
 <aside class="side"><div class="brand"><img class="logo" src="Picsart_26-08-13_14-26-22-931.jpg" alt="Logo Jr_Group"><div><b>JR_NET OS</b><small>by Jr_Group</small></div></div>
@@ -24,7 +47,19 @@
 <main class="main"><header class="top"><div><div class="eyebrow">NETWORK CONTROL CENTER</div><h1 id="pageTitle">Status</h1><div class="router">Manajemen router • JR_NET OS</div></div><div class="pill">● MODE PRATINJAU</div></header>
 <section hidden class="page active" id="page-status"><div class="intro"><div><h2>Status Router</h2><p>Ringkasan kondisi perangkat dan jaringan.</p></div><div class="tag">READ-ONLY • DEMO</div></div>
 <div class="grid"><div class="card"><div class="metric-label">STATUS INTERNET</div><div class="metric">Belum dibaca</div><div class="sub">Menunggu integrasi API</div></div><div class="card"><div class="metric-label">WAN IP ADDRESS</div><div class="metric">—</div><div class="sub">Data asli belum tersedia</div></div><div class="card"><div class="metric-label">PERANGKAT ONLINE</div><div class="metric">—</div><div class="sub">Menunggu data klien</div></div><div class="card"><div class="metric-label">FIRMWARE</div><div class="metric">Belum diverifikasi</div><div class="sub">Versi perangkat perlu dicocokkan</div></div></div>
-<div class="section"><h3>Informasi Jaringan</h3><small>Menunggu integrasi router</small></div><div class="cols"><div class="card"><h3>Internet / WAN</h3><div class="info"><span>Status koneksi</span><b>Belum tersedia</b></div><div class="info"><span>Alamat WAN</span><b>—</b></div><div class="info"><span>Gateway</span><b>—</b></div><div class="info"><span>DNS</span><b>—</b></div><div class="info"><span>Mode koneksi</span><b>—</b></div></div><div class="card"><h3>LAN & Perangkat</h3><div class="info"><span>IP Router</span><b>—</b></div><div class="info"><span>Subnet</span><b>—</b></div><div class="info"><span>DHCP</span><b>—</b></div><div class="info"><span>Klien terhubung</span><b>—</b></div></div></div></section>
+<div class="diagram-card" aria-label="Diagram topologi jaringan pratinjau">
+<div class="diagram-head"><h3>Topologi Jaringan</h3><small>VISUAL DEMO • BUKAN DATA LIVE</small></div>
+<div class="diagram-flow">
+<div class="diagram-node pending"><span class="node-icon">☁️</span><b>Internet / ISP</b><small>Belum terdeteksi</small></div><div class="diagram-arrow">→</div>
+<div class="diagram-node pending"><span class="node-icon">🌐</span><b>WAN Router</b><small>Menunggu status link</small></div><div class="diagram-arrow">→</div>
+<div class="diagram-node"><span class="node-icon">📡</span><b>JR_NET Router</b><small>Gateway LAN</small></div>
+</div>
+<div class="diagram-flow" style="margin-top:8px">
+<div class="diagram-node"><span class="node-icon">🔌</span><b>LAN</b><small>Port kabel</small></div><div class="diagram-arrow">↘</div>
+<div class="diagram-node"><span class="node-icon">📶</span><b>WiFi</b><small>2.4 GHz</small></div><div class="diagram-arrow">↙</div>
+<div class="diagram-node pending"><span class="node-icon">💻</span><b>Klien</b><small>Jumlah belum dibaca</small></div>
+</div>
+<div class="diagram-legend"><span><i class="dot pending"></i>Menunggu data router</span><span><i class="dot"></i>Komponen jaringan</span></div></div><div class="section"><h3>Informasi Jaringan</h3><small>Menunggu integrasi router</small></div><div class="cols"><div class="card"><h3>Internet / WAN</h3><div class="info"><span>Status koneksi</span><b>Belum tersedia</b></div><div class="info"><span>Alamat WAN</span><b>—</b></div><div class="info"><span>Gateway</span><b>—</b></div><div class="info"><span>DNS</span><b>—</b></div><div class="info"><span>Mode koneksi</span><b>—</b></div></div><div class="card"><h3>LAN & Perangkat</h3><div class="info"><span>IP Router</span><b>—</b></div><div class="info"><span>Subnet</span><b>—</b></div><div class="info"><span>DHCP</span><b>—</b></div><div class="info"><span>Klien terhubung</span><b>—</b></div></div></div></section>
 <section class="page" id="page-internet"><div class="intro"><div><h2>Pengaturan Internet</h2><p>Pilih metode koneksi yang digunakan router.</p></div><div class="tag">WAN SETUP</div></div><div class="mode-grid">
 <button class="mode" data-page="internet-router">🌐 <strong>Router</strong><small>DHCP Client atau IP Statik</small></button><button class="mode" data-page="internet-wisp">📡 <strong>WISP</strong><small>Menerima internet dari jaringan WiFi</small></button><button class="mode" data-page="internet-repeater">📶 <strong>Repeater</strong><small>Memperluas jangkauan WiFi</small></button></div><div class="notice">Pilihan di atas masih berupa rancangan antarmuka. Belum mengubah konfigurasi router.</div></section>
 <section class="page" id="page-internet-router"><div id="routerMainContent"><div class="intro"><div><h2>Mode Router</h2><p>Semua jenis koneksi WAN diatur dari halaman ini.</p></div><div class="tag">WAN SETUP</div></div><div class="card form-card"><div class="field"><label>Jenis koneksi WAN</label><select id="routerType">
@@ -87,7 +122,11 @@
 <div class="card"><h3>Catatan keamanan WiFi</h3><div class="info"><span>Rekomendasi</span><b>WPA2-PSK</b></div><div class="info"><span>Password</span><b>Minimal 8 karakter</b></div><div class="info"><span>WPS</span><b>Nonaktif</b></div><div class="notice">SSID kedua dapat dipakai sebagai jaringan tamu hanya jika firmware mendukung isolasi klien. Tanpa fitur isolasi, perangkat pada SSID kedua belum tentu terpisah dari jaringan utama.</div></div>
 </div>
 </section>
-<section class="page" id="page-clients"><div class="intro"><div><h2>Perangkat Online</h2><p>Daftar perangkat yang terhubung ke router.</p></div><div class="tag">CLIENTS</div></div><div class="card"><p class="hint">Daftar perangkat akan tampil setelah integrasi data router.</p></div></section>
+<section class="page" id="page-clients"><div class="intro"><div><h2>Perangkat Online</h2><p>Daftar perangkat yang terhubung ke router.</p></div><div class="tag">CLIENTS</div></div><div class="diagram-card"><div class="diagram-head"><h3>Peta Perangkat Terhubung</h3><small>SIMULASI • BELUM TERHUBUNG</small></div>
+<div class="diagram-flow" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="diagram-node"><span class="node-icon">📡</span><b>Router</b><small>Gateway LAN</small></div><div class="diagram-arrow">→</div><div class="diagram-node pending"><span class="node-icon">📱</span><b>Perangkat klien</b><small>Menunggu pemindaian</small></div></div>
+<div class="section"><h3>Kelompok perangkat</h3><small>Contoh kategori, bukan daftar aktif</small></div>
+<div class="device-map"><div class="device-node"><span class="node-icon">📱</span><b>HP / Tablet</b><small>Belum ada data</small></div><div class="device-node"><span class="node-icon">💻</span><b>Laptop / PC</b><small>Belum ada data</small></div><div class="device-node"><span class="node-icon">📺</span><b>Smart TV</b><small>Belum ada data</small></div><div class="device-node"><span class="node-icon">🎮</span><b>Game Console</b><small>Belum ada data</small></div><div class="device-node"><span class="node-icon">📷</span><b>IoT / Kamera</b><small>Belum ada data</small></div><div class="device-node"><span class="node-icon">🖨️</span><b>Perangkat lain</b><small>Belum ada data</small></div></div>
+<div class="notice">Nama perangkat, IP, MAC, koneksi kabel/WiFi, dan status online baru akan muncul setelah adapter read-only terintegrasi.</div></div></section>
 <section class="page" id="page-qos">
 <div class="intro"><div><h2>QoS & Bandwidth</h2><p>Rancang pembagian bandwidth, batas perangkat, dan prioritas trafik.</p></div><div class="tag">TRAFFIC CONTROL • PREVIEW</div></div>
 <div class="notice">Pengaturan di halaman ini dapat dicoba sebagai simulasi antarmuka. Nilainya belum dikirim ke Tenda N301. Kemampuan QoS dan limit per klien pada firmware .58 wajib diverifikasi sebelum diterapkan.</div>
@@ -110,7 +149,14 @@
 <button class="btn" type="button" disabled>Bandwidth Control belum terhubung</button>
 <p class="hint">Ini adalah fitur bawaan yang terpisah dari Dynamic QoS JR_NET. Skema limit dan satuannya harus diperiksa pada firmware .58.</p>
 </div>
-<div class="section"><h3>3. Dynamic QoS JR_NET (eksperimental)</h3><small>Prioritas paket dan pembagian berbobot saat trafik padat</small></div>
+<div class="diagram-card"><div class="diagram-head"><h3>Alur Prioritas Bandwidth</h3><small>BOBOT PRATINJAU</small></div>
+<div class="qos-flow"><div class="qos-source"><div style="font-size:25px">🌐</div><b>Bandwidth Internet</b><small class="hint" style="display:block">Kapasitas efektif setelah terdeteksi</small></div><div class="qos-arrow">→</div><div class="qos-output"><b>Distribusi Prioritas Paket</b><div class="qos-classes">
+<div class="qos-class"><span>Paket Rp200rb</span><div class="qos-bar"><i id="qosDiagramHigh"></i></div><b id="qosDiagramHighText">60%</b></div>
+<div class="qos-class"><span>Paket Rp150rb</span><div class="qos-bar"><i id="qosDiagramNormal"></i></div><b id="qosDiagramNormalText">30%</b></div>
+<div class="qos-class"><span>Paket Rp100rb</span><div class="qos-bar"><i id="qosDiagramLow"></i></div><b id="qosDiagramLowText">10%</b></div>
+</div></div></div>
+<div class="diagram-legend"><span><i class="dot ok"></i>Trafik longgar: gunakan kapasitas tersedia sesuai batas paket</span><span><i class="dot pending"></i>Trafik padat: prioritas berbobot</span></div>
+<div class="hint" style="margin-top:9px">Diagram mengikuti nilai bobot yang diatur di bawah. Ini simulasi tampilan, belum mengendalikan trafik router.</div></div><div class="section"><h3>3. Dynamic QoS JR_NET (eksperimental)</h3><small>Prioritas paket dan pembagian berbobot saat trafik padat</small></div>
 <div class="card" style="margin-bottom:14px">
 <div class="section"><h3>Mode Dynamic QoS</h3><small>Otomatis menyesuaikan kepadatan jaringan</small></div>
 <div class="grid" style="margin-bottom:8px">
@@ -353,6 +399,10 @@ document.getElementById("repSsidMode").addEventListener("change",e=>{document.ge
 document.getElementById("repPasswordMode").addEventListener("change",e=>{document.getElementById("repCustomPasswordField").hidden=e.target.value!=="custom"});
 
 // Dynamic QoS preview: hysteresis + package and traffic priority; UI only, no router writes.
+function updateQosDiagram(){
+ const pairs=[["qosHigh","qosDiagramHigh","qosDiagramHighText"],["qosNormal","qosDiagramNormal","qosDiagramNormalText"],["qosLow","qosDiagramLow","qosDiagramLowText"]];
+ pairs.forEach(([input,bar,label])=>{const v=Math.max(0,Math.min(100,Number(document.getElementById(input)?.value||0)));const el=document.getElementById(bar),tx=document.getElementById(label);if(el)el.style.width=v+"%";if(tx)tx.textContent=v+"%";});
+}
 function updateQosSummary(){
  document.getElementById("qosSummaryDown").textContent="Menunggu deteksi otomatis";
  document.getElementById("qosSummaryUp").textContent="Menunggu deteksi otomatis";
@@ -360,6 +410,7 @@ function updateQosSummary(){
  document.getElementById("qosSummaryMethod").textContent=document.getElementById("qosMethod").selectedOptions[0].text;
  const total=["qosHigh","qosNormal","qosLow"].reduce((n,id)=>n+Number(document.getElementById(id).value||0),0);
  document.getElementById("qosWeightNote").textContent="Total bobot: "+total+"%"+(total===100?" • valid":" • sebaiknya 100%");
+ updateQosDiagram();
  const dynamic=document.getElementById("qosDynamic").value==="on";
  document.getElementById("qosTrafficState").textContent=dynamic?"Menunggu data router":"Otomatis nonaktif";
 }
@@ -380,7 +431,7 @@ document.getElementById("qosPreviewReset").addEventListener("click",()=>{
  document.getElementById("qosPremiumPriority").value="high";document.getElementById("qosStandardPriority").value="normal";document.getElementById("qosBasicPriority").value="low";
  updateQosSummary();
 });
-updateQosSummary();
+updateQosSummary();updateQosDiagram();
 
 
 function updateAdminTimezone(){
