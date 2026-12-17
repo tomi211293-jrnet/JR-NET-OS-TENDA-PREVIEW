@@ -248,6 +248,18 @@
 <div class="mode" data-admin-jump="adminBackup" role="button" tabindex="0"><strong>💾 Backup & Pemulihan</strong><small>Cadangan konfigurasi dan pemulihan</small></div>
 <div class="mode" data-admin-jump="adminMaintenance" role="button" tabindex="0"><strong>⚙️ Pemeliharaan</strong><small>Restart, reset, dan diagnostik</small></div>
 </div>
+<section class="page" id="page-system">
+<div class="intro"><div><h2>Administrasi & Keamanan</h2><p>Kelola akun, keamanan akses, sesi, sistem, dan pemeliharaan router.</p></div><div class="tag">ADMIN CENTER</div></div>
+<div class="mode-grid" style="margin-bottom:14px">
+<div class="mode selected" data-admin-jump="adminAccount" role="button" tabindex="0"><strong>👤 Akun & Login</strong><small>Pengelolaan akun JR_NET OS dan login router</small></div>
+<div class="mode" data-admin-jump="adminSecurity" role="button" tabindex="0"><strong>🛡️ Keamanan</strong><small>Kebijakan login dan perlindungan akses</small></div>
+<div class="mode" data-admin-jump="adminSessions" role="button" tabindex="0"><strong>🔐 Sesi Aktif</strong><small>Status sesi administrator</small></div>
+<div class="mode" data-admin-jump="adminTime" role="button" tabindex="0"><strong>🕒 Waktu & Sistem</strong><small>Waktu, firmware, dan uptime</small></div>
+<div class="mode" data-admin-jump="adminBackup" role="button" tabindex="0"><strong>💾 Backup & Pemulihan</strong><small>Cadangan konfigurasi dan pemulihan</small></div>
+<div class="mode" data-admin-jump="adminMaintenance" role="button" tabindex="0"><strong>⚙️ Pemeliharaan</strong><small>Restart, reset, dan diagnostik</small></div>
+</div>
+</section>
+<section class="page" id="page-admin-account"><div class="intro"><div><h2>Akun & Login</h2><p>Pengelolaan akun JR_NET OS dan login administrator router.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
 <div class="section" id="adminAccount"><h3>Akun Administrator JR_NET OS</h3><small>Rancangan akun antarmuka</small></div>
 <div class="card form-card">
 <div class="info"><span>Status akun lokal</span><b>Belum diaktifkan</b></div>
@@ -270,6 +282,9 @@
 <button class="btn secondary" type="button" disabled>Ganti Password Router</button>
 <p class="hint">Username/password router tidak diubah dari halaman pratinjau. Dukungan penggantian password harus diverifikasi pada firmware .58 sebelum tombol diaktifkan.</p>
 </div>
+
+</section>
+<section class="page" id="page-admin-security"><div class="intro"><div><h2>Keamanan & Sesi</h2><p>Kebijakan login, sesi administrator, dan perlindungan akses.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
 <div class="section" id="adminSecurity"><h3>Keamanan, Sesi & Waktu Sistem</h3><small>Informasi dan kebijakan yang perlu diverifikasi</small></div><div class="grid" style="margin-top:14px" id="adminSessions">
 <div class="card"><div class="metric-label">KEAMANAN LOGIN</div><div class="metric">Belum terhubung</div><div class="sub">Batas percobaan dan timeout sesi menunggu verifikasi</div></div>
 <div class="card"><div class="metric-label">SESI ADMIN</div><div class="metric">Belum tersedia</div><div class="sub">Daftar sesi hanya jika firmware menyediakannya</div></div>
@@ -300,7 +315,14 @@
 <button class="btn secondary" type="button" id="autoRebootPreviewReset">Reset Jadwal</button>
 <p class="hint">Reboot akan memutus internet dan koneksi perangkat sementara. Pastikan tidak ada proses penting atau pembaruan firmware yang berjalan. Jadwal ini belum tersimpan di router dan tidak akan melakukan reboot sungguhan.</p>
 </div>
-<div class="section" id="adminBackup"><h3>Backup & Pemulihan</h3><small>Operasi berisiko tinggi</small></div><div class="section" id="adminMaintenance"><h3>Pemeliharaan Sistem</h3><small>Operasi berisiko tinggi</small></div>
+
+</section>
+<section class="page" id="page-admin-backup"><div class="intro"><div><h2>Backup & Pemulihan</h2><p>Cadangan konfigurasi dan prosedur pemulihan router.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
+<div class="section" id="adminBackup"><h3>Backup & Pemulihan</h3><small>Operasi berisiko tinggi</small></div>
+<div class="card"><strong>💾 Backup konfigurasi</strong><p class="hint">Status backup dan unduhan aman akan tersedia setelah mekanisme asli diverifikasi.</p><button class="btn secondary" disabled>Backup Sekarang</button></div>
+</section>
+<section class="page" id="page-admin-maintenance"><div class="intro"><div><h2>Pemeliharaan Sistem</h2><p>Restart, reset, dan diagnostik router.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
+<div class="section" id="adminMaintenance"><h3>Pemeliharaan Sistem</h3><small>Operasi berisiko tinggi</small></div>
 <div class="mode-grid">
 <div class="card"><strong>💾 Backup konfigurasi</strong><p class="hint">Status backup dan unduhan aman akan tersedia setelah mekanisme asli diverifikasi.</p><button class="btn secondary" disabled>Backup Sekarang</button></div>
 <div class="card"><strong>↻ Restart Router</strong><p class="hint">Aksi restart dapat memutus koneksi dan tetap dinonaktifkan pada pratinjau.</p><button class="btn secondary" disabled>Restart Router</button></div>
@@ -312,11 +334,12 @@
 <div class="notice">PENTING: Ini masih prototipe antarmuka. Tombol simpan hanya menampilkan pemberitahuan demo; belum membaca atau mengubah konfigurasi router. Integrasi dilakukan setelah API dan autentikasi firmware diverifikasi.</div><footer class="foot">JR_NET OS • Experimental build • Tenda N301 V2.0</footer>
 </main></div>
 <script>
-const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi"};
+const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi","admin-account":"Akun & Login","admin-security":"Keamanan & Sesi","admin-backup":"Backup & Pemulihan","admin-maintenance":"Pemeliharaan Sistem"};
 let activeRoute=null;
-function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
+function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.querySelectorAll("[data-admin-jump]").forEach(a=>a.classList.toggle("selected",({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-security",adminTime:"admin-security",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
 function syncRouteFromLocation(){const id=location.hash.replace(/^#/,"")||"status";if(id!==activeRoute)showPage(id,{history:false})}
 document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page)}));
+document.querySelectorAll("[data-admin-jump]").forEach(a=>{const go=()=>showPage(({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-security",adminTime:"admin-security",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]);a.addEventListener("click",go);a.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 
 window.addEventListener("popstate",syncRouteFromLocation);
 window.addEventListener("hashchange",syncRouteFromLocation);
