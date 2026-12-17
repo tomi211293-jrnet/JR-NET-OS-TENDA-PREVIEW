@@ -31,13 +31,14 @@ if (navMatch) {
 const routerStart = html.indexOf('id="page-internet-router"');
 const routerEnd = html.indexOf("</section>", routerStart);
 const routerPage = routerStart >= 0 ? html.slice(routerStart, routerEnd >= 0 ? routerEnd : routerStart + 12000) : "";
-assert(routerPage.includes('data-router-view="static"'), "Router must contain its internal PPPoE Static selector");
-assert(routerPage.includes('data-router-view="dynamic"'), "Router must contain its internal PPPoE Dynamic selector");
-assert(routerPage.includes('id="routerPppoeStatic"'), "PPPoE Static panel must be nested inside Router");
-assert(routerPage.includes('id="routerPppoeDynamic"'), "PPPoE Dynamic panel must be nested inside Router");
+assert(routerPage.includes('<label>Jenis koneksi WAN</label>'), "WAN connection type selector must be present");
+assert(routerPage.includes('<optgroup label="PPPoE">'), "PPPoE choices must be grouped inside WAN connection type");
+assert(routerPage.includes('<option value="pppoe-dynamic">PPPoE Dinamik</option>'), "PPPoE Dynamic must be an option inside WAN connection type");
+assert(routerPage.includes('<option value="pppoe-static">PPPoE Statik</option>'), "PPPoE Static must be an option inside WAN connection type");
+assert(!routerPage.includes('data-router-view'), "Separate PPPoE buttons must not appear outside the WAN selector");
+assert(!routerPage.includes('router-subpage'), "Separate PPPoE subpages must not exist");
 assert(!html.includes('id="page-internet-pppoe-static"'), "PPPoE Static must not be a standalone page");
 assert(!html.includes('id="page-internet-pppoe-dynamic"'), "PPPoE Dynamic must not be a standalone page");
-assert(html.includes('data-router-back'), "Nested PPPoE panels must have a return-to-Router control");
 
 assert(html.includes("MODE PRATINJAU"), "Preview-mode banner missing");
 assert(!/lease[\s_-]*time|masa sewa/i.test(html), "DHCP lease-time UI/text must remain removed");
