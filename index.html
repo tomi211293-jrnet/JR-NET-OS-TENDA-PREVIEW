@@ -243,7 +243,7 @@
 <div class="mode-grid" style="margin-bottom:14px">
 <div class="mode selected" data-admin-jump="adminAccount" role="button" tabindex="0"><strong>👤 Akun & Login</strong><small>Pengelolaan akun JR_NET OS dan login router</small></div>
 <div class="mode" data-admin-jump="adminSecurity" role="button" tabindex="0"><strong>🛡️ Keamanan</strong><small>Kebijakan login dan perlindungan akses</small></div>
-<div class="mode" data-admin-jump="adminSessions" role="button" tabindex="0"><strong>🔐 Sesi Aktif</strong><small>Status sesi administrator</small></div>
+<div class="mode" data-admin-jump="adminSessions" role="button" tabindex="0"><strong>🔐 Sesi Aktif</strong><small>Informasi sesi administrator</small></div>
 <div class="mode" data-admin-jump="adminTime" role="button" tabindex="0"><strong>🕒 Waktu & Sistem</strong><small>Waktu, firmware, dan uptime</small></div>
 <div class="mode" data-admin-jump="adminBackup" role="button" tabindex="0"><strong>💾 Backup & Pemulihan</strong><small>Cadangan konfigurasi dan pemulihan</small></div>
 <div class="mode" data-admin-jump="adminMaintenance" role="button" tabindex="0"><strong>⚙️ Pemeliharaan</strong><small>Restart, reset, dan diagnostik</small></div>
@@ -274,14 +274,26 @@
 </div>
 
 </section>
-<section class="page" id="page-admin-security"><div class="intro"><div><h2>Keamanan & Sesi</h2><p>Kebijakan login, sesi administrator, dan perlindungan akses.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
-<div class="section" id="adminSecurity"><h3>Keamanan & Sesi Administrator</h3><small>Informasi dan kebijakan yang perlu diverifikasi</small></div><div class="grid" style="margin-top:14px" id="adminSessions">
-<div class="card"><div class="metric-label">KEAMANAN LOGIN</div><div class="metric">Belum terhubung</div><div class="sub">Batas percobaan dan timeout sesi menunggu verifikasi</div></div>
-<div class="card"><div class="metric-label">SESI ADMIN</div><div class="metric">Belum tersedia</div><div class="sub">Daftar sesi hanya jika firmware menyediakannya</div></div>
-
-<div class="card"><div class="metric-label">PEMELIHARAAN</div><div class="metric">Terkunci</div><div class="sub">Backup, restore, restart, dan reset belum aktif</div></div>
+<section class="page" id="page-admin-security"><div class="intro"><div><h2>Keamanan</h2><p>Kebijakan login dan perlindungan akses administrator.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
+<div class="section" id="adminSecurity"><h3>Perlindungan Akses</h3><small>Pengaturan keamanan yang disiapkan untuk diverifikasi</small></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="metric-label">AUTENTIKASI ADMIN</div><div class="metric">Menunggu verifikasi</div><div class="sub">Login native router harus diuji pada firmware .58</div></div>
+<div class="card"><div class="metric-label">PERLINDUNGAN LOGIN</div><div class="metric">Belum terhubung</div><div class="sub">Batas percobaan dan timeout belum dibaca dari router</div></div>
+<div class="card"><div class="metric-label">AKSES DARI WAN</div><div class="metric">Jangan diaktifkan</div><div class="sub">Kelola router hanya dari jaringan lokal tepercaya</div></div>
 </div>
-
+<div class="card form-card">
+<div class="field"><label>Status pengelolaan keamanan</label><select disabled><option>Menunggu integrasi aman</option></select></div>
+<p class="hint">Kontrol keamanan router tidak diaktifkan pada pratinjau. Nilai dan dukungan setiap opsi harus dibuktikan pada firmware .58 sebelum dapat diubah.</p>
+</div>
+</section>
+<section class="page" id="page-admin-sessions"><div class="intro"><div><h2>Sesi Aktif</h2><p>Informasi sesi administrator yang sedang menggunakan router.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
+<div class="section" id="adminSessions"><h3>Status Sesi Administrator</h3><small>Data sesi aktual belum tersedia dari firmware .58</small></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="metric-label">SESI SAAT INI</div><div class="metric">Belum dibaca</div><div class="sub">Menunggu adapter status read-only</div></div>
+<div class="card"><div class="metric-label">JUMLAH SESI</div><div class="metric">—</div><div class="sub">Tidak mengarang jumlah sesi aktif</div></div>
+<div class="card"><div class="metric-label">AKSI KELUAR</div><div class="metric">Nonaktif</div><div class="sub">Logout sesi lain belum didukung pada pratinjau</div></div>
+</div>
+<div class="card"><div class="section"><h3>Daftar Sesi</h3><small>Menunggu data router</small></div><p class="hint">Daftar alamat IP, waktu login, dan perangkat hanya akan ditampilkan setelah endpoint sesi diverifikasi. Tidak ada sesi yang dapat diputus dari halaman pratinjau.</p><button class="btn secondary" type="button" disabled>Segarkan Sesi</button></div>
 </section>
 <section class="page" id="page-admin-time"><div class="intro"><div><h2>Waktu & Sistem</h2><p>Atur zona waktu, sinkronisasi jam, dan jadwal reboot.</p></div><button class="btn secondary" type="button" data-page="system">← Kembali ke Administrasi</button></div>
 <div class="card" id="adminTime"><div class="metric-label">WAKTU ROUTER</div><div class="metric">Pilih zona waktu</div><div class="sub">WIB / WITA / WIT dan sinkronisasi waktu</div></div>
@@ -327,9 +339,9 @@
 <div class="notice">PENTING: Ini masih prototipe antarmuka. Tombol simpan hanya menampilkan pemberitahuan demo; belum membaca atau mengubah konfigurasi router. Integrasi dilakukan setelah API dan autentikasi firmware diverifikasi.</div><footer class="foot">JR_NET OS • Experimental build • Tenda N301 V2.0</footer>
 </main></div>
 <script>
-const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi","admin-account":"Akun & Login","admin-security":"Keamanan & Sesi","admin-time":"Waktu & Sistem","admin-backup":"Backup & Pemulihan","admin-maintenance":"Pemeliharaan Sistem"};
+const titles={status:"Status",internet:"Internet", "internet-router":"Internet / Router","internet-wisp":"Internet / WISP","internet-repeater":"Internet / Repeater",lan:"LAN & DHCP",wireless:"Wireless",clients:"Perangkat Online",qos:"QoS & Bandwidth",system:"Administrasi","admin-account":"Akun & Login","admin-security":"Keamanan","admin-sessions":"Sesi Aktif","admin-time":"Waktu & Sistem","admin-backup":"Backup & Pemulihan","admin-maintenance":"Pemeliharaan Sistem"};
 let activeRoute=null;
-function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.querySelectorAll("[data-admin-jump]").forEach(a=>a.classList.toggle("selected",({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-security",adminTime:"admin-time",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
+function showPage(id,options={}){if(!titles[id])id="status";document.querySelectorAll(".page").forEach(p=>{const selected=p.id==="page-"+id;p.hidden=!selected;p.classList.toggle("active",selected)});document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));document.querySelectorAll("[data-admin-jump]").forEach(a=>a.classList.toggle("selected",({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-sessions",adminTime:"admin-time",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]===id));document.getElementById("pageTitle").textContent=titles[id];activeRoute=id;if(options.history!==false&&location.hash!=="#"+id)history.pushState({jrnetRoute:id},"","#"+id);if(options.scroll!==false)window.scrollTo(0,0)}
 function syncRouteFromLocation(){const id=location.hash.replace(/^#/,"")||"status";if(id!==activeRoute)showPage(id,{history:false})}
 document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page)}));
 document.querySelectorAll("[data-admin-jump]").forEach(a=>{const go=()=>showPage(({adminAccount:"admin-account",adminSecurity:"admin-security",adminSessions:"admin-security",adminTime:"admin-time",adminBackup:"admin-backup",adminMaintenance:"admin-maintenance"})[a.dataset.adminJump]);a.addEventListener("click",go);a.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
@@ -369,7 +381,6 @@ document.getElementById("qosPreviewReset").addEventListener("click",()=>{
  document.getElementById("qosPremiumPriority").value="high";document.getElementById("qosStandardPriority").value="normal";document.getElementById("qosBasicPriority").value="low";
  updateQosSummary();
 });
-document.querySelectorAll("[data-admin-jump]").forEach(el=>{const go=()=>document.getElementById(el.dataset.adminJump).scrollIntoView({behavior:"smooth",block:"start"});el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 updateQosSummary();
 
 
