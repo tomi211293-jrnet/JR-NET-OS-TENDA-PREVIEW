@@ -7,7 +7,8 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 
 const requiredRoutes = [
   "status", "internet", "internet-router", "internet-wisp", "internet-repeater",
-  "lan", "wireless", "clients", "qos", "security", "advanced", "system"
+  "lan", "wireless", "clients", "qos", "security", "advanced", "system",
+  "admin-account", "admin-security", "admin-backup", "admin-maintenance"
 ];
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
@@ -43,6 +44,10 @@ assert(!html.includes('id="page-internet-pppoe-dynamic"'), "PPPoE Dynamic must n
 assert(html.includes("MODE PRATINJAU"), "Preview-mode banner missing");
 assert(!/lease[\s_-]*time|masa sewa/i.test(html), "DHCP lease-time UI/text must remain removed");
 assert(html.includes("function showPage"), "Page navigation function missing");
+assert(html.includes('data-admin-jump="adminAccount"') && html.includes('id="page-admin-account"'), "Administration account card must open its own page");
+assert(html.includes('data-admin-jump="adminSecurity"') && html.includes('id="page-admin-security"'), "Administration security card must open its own page");
+assert(html.includes('data-admin-jump="adminBackup"') && html.includes('id="page-admin-backup"'), "Administration backup card must open its own page");
+assert(html.includes('data-admin-jump="adminMaintenance"') && html.includes('id="page-admin-maintenance"'), "Administration maintenance card must open its own page");
 assert(html.includes("history.pushState"), "Browser history pushState handling missing");
 assert(html.includes('addEventListener("popstate",syncRouteFromLocation)'), "Browser Back/Forward handler missing");
 assert(html.includes('addEventListener("hashchange",syncRouteFromLocation)'), "Hash navigation handler missing");
